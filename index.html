@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>HousePlan — 46' × 22' Salvaged-Teak Residence · Architectural, Structural & 3D CAD</title>
+  <meta name="description" content="Complete architectural, structural, foundation, and 100% salvaged 8×8 antique teak CAD package & interactive 3D X-Ray viewer for a 46' × 22' two-story tropical residence on an 86' × 28' plot." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Padauk:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Viewport Fade Mask above Sticky Floating Island -->
+  <div class="mw-top-fade no-print" aria-hidden="true"></div>
+
+  <!-- Sticky Floating Frosted-Glass Command Island (mwillow.store UI/UX) -->
+  <header class="mw-topbar-wrap no-print">
+    <div class="mw-island-bar">
+      <div class="mw-island-left">
+        <a href="#top" class="mw-brand" aria-label="HousePlan Home">
+          <span class="mw-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5.5 8.5V20h13V8.5" />
+              <path d="M10 20v-6h4v6" />
+            </svg>
+          </span>
+          <span class="mw-brand-name">House<span>Plan</span></span>
+        </a>
+
+        <span class="mw-v-divider" aria-hidden="true"></span>
+
+        <nav class="mw-nav-pills" id="topSectionNav" aria-label="Primary sections">
+          <a href="#stageSection" class="mw-nav-tab active" data-i18n="nav_stage">Drafting Stage</a>
+          <a href="#sheetsSection" class="mw-nav-tab" data-i18n="nav_sheets">Drawing Sheets</a>
+          <a href="#teakSection" class="mw-nav-tab" data-i18n="nav_teak">Teak Inventory</a>
+          <a href="#specsSection" class="mw-nav-tab" data-i18n="nav_specs">Heights &amp; Reference</a>
+        </nav>
+      </div>
+
+      <div class="mw-island-right">
+        <!-- Bilingual EN | မြန်မာ Switch -->
+        <div class="mw-lang-switch" id="langSwitch" role="group" aria-label="Language switch">
+          <button type="button" class="mw-lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="mw-lang-btn" data-lang="mm">မြန်မာ</button>
+        </div>
+
+        <!-- Tactile Hardware Keycap: Print / PDF -->
+        <button type="button" class="mw-island-keycap" id="btnPrintPdf" title="Print / Save PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9V3h12v6" />
+            <rect x="6" y="14" width="12" height="7" rx="1" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          </svg>
+        </button>
+
+        <!-- Tactile Hardware Keycap: UI Light / Dark Toggle -->
+        <button type="button" class="mw-island-keycap" id="btnUiTheme" title="Toggle Light / Dark Studio">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <!-- Compact Primary Island CTA -->
+        <button type="button" class="mw-island-cta" id="btnExportMasterPng">
+          <span data-i18n="cta_master">Master Board</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO & INTERACTIVE DRAFTING STAGE ==================== -->
+    <section class="mw-hero-section">
+      <div class="mw-hero-grid-bg" aria-hidden="true"></div>
+      <div class="mw-hero-calm-center" aria-hidden="true"></div>
+
+      <div class="mw-container">
+        <!-- Compact Editorial Hero Header -->
+        <div class="mw-hero-copy no-print">
+          <div class="mw-status-chip">
+            <span class="mw-live-dot" aria-hidden="true"></span>
+            <span class="mw-mono">86' × 28' PLOT</span>
+            <span class="mw-dot-sep">·</span>
+            <span data-i18n="hero_badge">14× 8"×8" Salvaged Antique Teak Columns · Zero Upper RC Slab</span>
+          </div>
+
+          <h1 class="mw-display-h1" data-i18n="hero_title">
+            46' × 22' Tropical Modern Teak &amp; Brick Residence
+          </h1>
+
+          <p class="mw-lead" data-i18n="hero_sub">
+            Architectural plans, 15-footing RC foundation grid, 100% salvaged antique teak column &amp; floor joinery, vertical roof heights (+28'-6" ridge), and interactive 3D X-Ray structure.
+          </p>
+
+          <!-- Signature Split-Pill Action Buttons -->
+          <div class="mw-hero-actions">
+            <button type="button" class="mw-split-pill primary" id="btnHeroXray">
+              <span data-i18n="btn_inspect_xray">Inspect 3D Teak X-Ray</span>
+              <span class="mw-pill-disc">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14m0 0l-5-5m5 5l-5 5" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="mw-split-pill secondary" id="btnExportPng">
+              <span data-i18n="btn_download_view">Download Active Sheet PNG</span>
+              <span class="mw-pill-disc dark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== INTERACTIVE CAD & 3D WORKSTATION STAGE ==================== -->
+        <div class="mw-stage-shell" id="stageSection">
+          <!-- Stage Top Control Ribbon -->
+          <div class="mw-stage-bar no-print">
+            <!-- Scrollable Spring-Segmented Sheet Tabs -->
+            <div class="mw-segmented-scroll">
+              <div class="mw-segmented" id="sheetNav" role="tablist" aria-label="CAD Sheets & 3D Model">
+                <button type="button" class="sheet-btn active" data-sheet="A-00" role="tab">
+                  <span class="mw-tab-code">A-00</span>
+                  <span data-i18n="tab_a00">Master Board</span>
+                </button>
+                <button type="button" class="sheet-btn" data-sheet="3D" role="tab">
+                  <span class="mw-tab-code accent">3D</span>
+                  <span data-i18n="tab_3d">3D &amp; Teak X-Ray</span>
+                </button>
+                <button type="button" class="sheet-btn" data-sheet="T-01" role="tab">
+                  <span class="mw-tab-code">T-01</span>
+                  <span data-i18n="tab_t01">Teak Plan</span>
+                </button>
+                <button type="button" class="sheet-btn" data-sheet="A-01" role="tab">
+                  <span class="mw-tab-code">A-01</span>
+                  <span data-i18n="tab_a01">Site Plan</span>
+                </button>
+                <button type="button" class="sheet-btn" data-sheet="S-01" role="tab">
+                  <span class="mw-tab-code">S-01</span>
+                  <span data-i18n="tab_s01">Foundation</span>
+                </button>
+                <button type="button" class="sheet-btn" data-sheet="A-02" role="tab">
+                  <span class="mw-tab-code">A-02</span>
+                  <span data-i18n="tab_a02">Ground Floor</span>
+                </button>
+                <button type="button" class="sheet-btn" data-sheet="A-03" role="tab">
+                  <span class="mw-tab-code">A-03</span>
+                  <span data-i18n="tab_a03">Upper &amp; Roof</span>
+                </button>
+                <button type="button" class="sheet-btn" data-sheet="A-04" role="tab">
+                  <span class="mw-tab-code">A-04</span>
+                  <span data-i18n="tab_a04">Elevation &amp; Section</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Stage Mode Controls (CAD Style Switcher + Layers Popover + Fullscreen) -->
+            <div class="mw-stage-tools">
+              <!-- CAD Drawing Style Segmented Switch -->
+              <div class="mw-mini-segmented" id="themeSelector" aria-label="CAD Drawing Style">
+                <button type="button" class="theme-pill active" data-theme="paper" data-i18n="style_paper">Paper</button>
+                <button type="button" class="theme-pill" data-theme="blueprint" data-i18n="style_blueprint">Blueprint</button>
+                <button type="button" class="theme-pill" data-theme="dark" data-i18n="style_dark">Dark CAD</button>
+              </div>
+
+              <!-- CAD Layers Dropdown Trigger -->
+              <div class="mw-popover-wrap" id="cadLayersPanel">
+                <button type="button" class="mw-island-keycap mw-keycap-labeled" id="btnToggleLayers" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 17 12 22 22 17" />
+                    <polyline points="2 12 12 17 22 12" />
+                  </svg>
+                  <span data-i18n="btn_layers">Layers</span>
+                </button>
+
+                <div class="mw-layers-popover hidden" id="layersPopover">
+                  <div class="mw-popover-head" data-i18n="layers_heading">Visible CAD Layers</div>
+                  <label class="mw-layer-item">
+                    <input type="checkbox" id="layerGrid" checked />
+                    <span class="mw-layer-dot"></span>
+                    <span data-i18n="layer_grid">Structural Grid (A–C / 1–5)</span>
+                  </label>
+                  <label class="mw-layer-item">
+                    <input type="checkbox" id="layerDims" checked />
+                    <span class="mw-layer-dot"></span>
+                    <span data-i18n="layer_dims">Dimensions &amp; Level Datums</span>
+                  </label>
+                  <label class="mw-layer-item">
+                    <input type="checkbox" id="layerFurn" checked />
+                    <span class="mw-layer-dot"></span>
+                    <span data-i18n="layer_furn">Furniture, Fixtures &amp; SUV</span>
+                  </label>
+                  <label class="mw-layer-item">
+                    <input type="checkbox" id="layerFill" checked />
+                    <span class="mw-layer-dot"></span>
+                    <span data-i18n="layer_fill">Material &amp; Hatch Fills</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Fullscreen Stage Keycap -->
+              <button type="button" class="mw-island-keycap" id="btnFullscreen" title="Toggle Fullscreen Stage (F)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3D Camera Preset Sub-Ribbon (Shown when 3D tab active) -->
+          <div class="mw-3d-subbar hidden no-print" id="bar3DPresets">
+            <span class="mw-subbar-label" data-i18n="cam_presets">3D Camera &amp; Structure Mode:</span>
+            <div class="mw-preset-pills">
+              <button type="button" class="preset-3d-btn active" data-preset="front" data-i18n="preset_front">Front Facade</button>
+              <button type="button" class="preset-3d-btn" data-preset="xray" data-i18n="preset_xray">X-Ray: 14-Column Teak Skeleton</button>
+              <button type="button" class="preset-3d-btn" data-preset="openroof" data-i18n="preset_roof">Expose Teak Roof Carpentry</button>
+              <button type="button" class="preset-3d-btn" data-preset="aerial" data-i18n="preset_aerial">Aerial 3/4 Plot</button>
+              <button type="button" class="preset-3d-btn" data-preset="rear" data-i18n="preset_rear">Backyard View</button>
+            </div>
+          </div>
+
+          <!-- Main Interactive Viewport -->
+          <div class="viewport" id="cadViewport">
+            <!-- Floating Top-Left Editorial Sheet Badge HUD -->
+            <div class="mw-hud-topleft no-print">
+              <span class="mw-index-chip">
+                <span class="mw-chip-dot"></span>
+                <span id="topbarCode" class="mw-mono">A-00</span>
+              </span>
+              <span class="mw-hud-title" id="topbarTitle">Master All-in-One Architectural, Structural &amp; Salvaged Teak Board</span>
+            </div>
+
+            <!-- Vector SVG Stage -->
+            <div class="canvas-stage" id="cadStage"></div>
+
+            <!-- 3D HTML5 Canvas -->
+            <canvas id="canvas3D" class="canvas-3d hidden"></canvas>
+
+            <!-- Floating Bottom-Left Status / Touch Hint HUD -->
+            <div class="mw-hud-bottomleft no-print">
+              <span id="hint3D" class="mw-hud-hint hidden" data-i18n="hint_3d">Drag or touch to orbit 360° · Pinch or scroll to zoom</span>
+              <span id="exportStatus" class="mw-hud-status">Drag to pan · Scroll or pinch to zoom · <kbd>F</kbd> Fullscreen</span>
+            </div>
+
+            <!-- Floating Bottom-Right Frosted Tactile Keycap Dock -->
+            <div class="mw-hud-dock no-print" id="bar2DControls">
+              <div class="mw-zoom-cluster" id="zoomCluster2D">
+                <button type="button" class="mw-island-keycap" id="btnZoomOut" title="Zoom Out">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14" /></svg>
+                </button>
+                <span class="mw-zoom-readout mw-mono" id="zoomReadout">100%</span>
+                <button type="button" class="mw-island-keycap" id="btnZoomIn" title="Zoom In">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                </button>
+                <button type="button" class="mw-island-keycap mw-keycap-text" id="btnZoomFit" title="Fit to Stage" data-i18n="btn_fit">Fit</button>
+                <button type="button" class="mw-island-keycap mw-keycap-text" id="btnZoomReset" title="1:1 Actual Size">1:1</button>
+              </div>
+
+              <span class="mw-v-divider" aria-hidden="true"></span>
+
+              <button type="button" class="mw-island-keycap mw-keycap-labeled" id="btnExportSvg" title="Download Vector SVG">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                <span>SVG</span>
+              </button>
+
+              <button type="button" class="mw-island-keycap mw-keycap-labeled accent" id="btnDockExportPng" title="Download Ultra-HD PNG">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14" />
+                </svg>
+                <span>PNG</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONCAVE CORNER-NOTCHED SHEET GALLERY (mwillow.store CARDS) ==================== -->
+    <section class="mw-band-section no-print" id="sheetsSection">
+      <div class="mw-container">
+        <div class="mw-section-header">
+          <div>
+            <h2 class="mw-h2" data-i18n="gallery_title">Ultra-HD CAD Drawing Sheets &amp; 3D Renders</h2>
+            <p class="mw-section-sub" data-i18n="gallery_sub">
+              Pre-rendered 3600px – 5120px print-ready sheets. Load any sheet into the interactive stage or open the full-resolution PNG directly.
+            </p>
+          </div>
+
+          <!-- Filter Pills with Mono Counters -->
+          <div class="mw-filter-row" id="galleryFilters">
+            <button type="button" class="mw-filter-pill active" data-filter="all">
+              <span data-i18n="flt_all">All Outputs</span>
+              <span class="mw-count-badge">10</span>
+            </button>
+            <button type="button" class="mw-filter-pill" data-filter="master3d">
+              <span data-i18n="flt_3d">Master &amp; 3D</span>
+              <span class="mw-count-badge">4</span>
+            </button>
+            <button type="button" class="mw-filter-pill" data-filter="arch">
+              <span data-i18n="flt_arch">Architectural</span>
+              <span class="mw-count-badge">4</span>
+            </button>
+            <button type="button" class="mw-filter-pill" data-filter="struct">
+              <span data-i18n="flt_struct">Foundation &amp; Teak</span>
+              <span class="mw-count-badge">2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4-Column mwillow.store SVG Corner-Notched Folder Cards Grid (populated dynamically by js/app.js) -->
+        <div class="mw-cards-grid" id="sheetCardsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 100% SALVAGED TEAK & STRUCTURAL INVENTORY ==================== -->
+    <section class="mw-white-section no-print" id="teakSection">
+      <div class="mw-container">
+        <div class="mw-section-header">
+          <div>
+            <h2 class="mw-h2" data-i18n="teak_sec_title">100% Salvaged Antique Teak Superstructure</h2>
+            <p class="mw-section-sub" data-i18n="teak_sec_sub">
+              Zero poured concrete superstructure columns and zero upper concrete slab—putting every dismantled 8"×8" post, floor girder, joist, plank, and roof rafter to work.
+            </p>
+          </div>
+          <button type="button" class="mw-compact-pill" data-jump-sheet="T-01">
+            <span data-i18n="open_t01">Open Sheet T-01 Cut-Map</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10" /></svg>
+          </button>
+        </div>
+
+        <div class="mw-spec-cards-4">
+          <article class="mw-spec-card">
+            <div class="mw-spec-top">
+              <span class="mw-index-chip"><span class="mw-chip-dot"></span><span class="mw-mono">01 · TP-01..06</span></span>
+              <span class="mw-mono mw-spec-qty">6 Posts</span>
+            </div>
+            <h3 data-i18n="tk_card1_t">Continuous 2-Story Columns (တိုင်ရှည်)</h3>
+            <p data-i18n="tk_card1_p">6 longest (~21') 8"×8" antique teak posts run unbroken from +2'-0" / +2'-8" RC pedestals to +23'-4" roof wall-plates at Grids A5, C5 (5C), A4, C4, A3 &amp; C3.</p>
+          </article>
+
+          <article class="mw-spec-card">
+            <div class="mw-spec-top">
+              <span class="mw-index-chip"><span class="mw-chip-dot"></span><span class="mw-mono">02 · TP-07..18</span></span>
+              <span class="mw-mono mw-spec-qty">12 Posts → 16 Cols</span>
+            </div>
+            <h3 data-i18n="tk_card2_t">8 Ground + 8 H-Spliced Upper Columns</h3>
+            <p data-i18n="tk_card2_p">8 medium posts cut to 10'-4" form GF columns B4..C1 (yielding 8 heavy offcuts for stair stringers, Door D1 &amp; gates); 4 long 20' posts halved (8 × 9'-9") bolt on top via 3/8" steel H-splices.</p>
+          </article>
+
+          <article class="mw-spec-card">
+            <div class="mw-spec-top">
+              <span class="mw-index-chip"><span class="mw-chip-dot"></span><span class="mw-mono">03 · EL +13'-6"</span></span>
+              <span class="mw-mono mw-spec-qty">1,012 sq ft</span>
+            </div>
+            <h3 data-i18n="tk_card3_t">Full Teak Upper Floor (ကပ်ကြေးရက်မ + ဆင့်)</h3>
+            <p data-i18n="tk_card3_p">Clamped Twin Sandwich Girders (2×2.5"×8"), 2"×5" joists @ 16" c/c, and wide teak floorboards throughout. Upper Baths 2 &amp; 3 use 3/4" SmartBoard + 2-coat EPDM membrane + ceramic tile.</p>
+          </article>
+
+          <article class="mw-spec-card">
+            <div class="mw-spec-top">
+              <span class="mw-index-chip"><span class="mw-chip-dot"></span><span class="mw-mono">04 · 22° HIP ROOF</span></span>
+              <span class="mw-mono mw-spec-qty">1,275 sq ft</span>
+            </div>
+            <h3 data-i18n="tk_card4_t">Salvaged Teak Roof Frame (ဒိုင်း / မြှား / ထုပ်)</h3>
+            <p data-i18n="tk_card4_p">Dismantled donor rafters, purlins, king-posts, and wall-plates frame the 25' × 51' 22° hip roof under 2" foil insulation and new 24-gauge matte-charcoal standing-seam metal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ARCHITECTURAL HEIGHTS, SETBACKS & REFERENCE COMPARISON ==================== -->
+    <section class="mw-band-section no-print" id="specsSection">
+      <div class="mw-container">
+        <div class="mw-two-col">
+          <!-- Left: Plot Setback & Vertical Elevation Datum Table -->
+          <div class="mw-table-card">
+            <div class="mw-table-head">
+              <h3 data-i18n="tbl_heights_title">Plot Setbacks &amp; Vertical Elevation Schedule</h3>
+              <span class="mw-mono mw-muted-tag">86' × 28' EAST LOT</span>
+            </div>
+            <div class="mw-data-rows">
+              <div class="mw-data-row">
+                <span data-i18n="row_plot">Plot &amp; Footprint</span>
+                <span class="mw-mono">86'-0" × 28'-0" · House 46'-0" × 22'-0" (42%)</span>
+              </div>
+              <div class="mw-data-row">
+                <span data-i18n="row_setbacks">Yard Setbacks</span>
+                <span class="mw-mono">Front 28'-0" · Back 12'-0" · Sides 3'-0" ea</span>
+              </div>
+              <div class="mw-data-row">
+                <span data-i18n="row_ftg">15 RC Pad Footings (3×5 Grid)</span>
+                <span class="mw-mono">EL -5'-0" (≥ 1'-0" clear inside property lines)</span>
+              </div>
+              <div class="mw-data-row">
+                <span data-i18n="row_carport">East Road / Carport Pavers</span>
+                <span class="mw-mono">EL ±0'-0" Road · EL +0'-6" Carport (11'-10" clear)</span>
+              </div>
+              <div class="mw-data-row highlight">
+                <span data-i18n="row_gf">Ground Floor Plinth FFL</span>
+                <span class="mw-mono">EL +2'-6" (5 Steps · 11'-0" Floor-to-Floor)</span>
+              </div>
+              <div class="mw-data-row highlight">
+                <span data-i18n="row_uf">Upper Floor Teak FFL</span>
+                <span class="mw-mono">EL +13'-6" (18R × 7.33" N-S Stair · 3'-6" Hall)</span>
+              </div>
+              <div class="mw-data-row">
+                <span data-i18n="row_eave">Upper Ceiling &amp; Teak Eave Soffit</span>
+                <span class="mw-mono">EL +23'-6" (10'-0" UF · 1'-6" Side / 2'-6" F&amp;B Eaves)</span>
+              </div>
+              <div class="mw-data-row highlight">
+                <span data-i18n="row_ridge">22° Standing-Seam Hip Roof Peak</span>
+                <span class="mw-mono">EL +28'-6" (+5'-0" Rise · 26'-0" Central Ridge)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Target Modern Facade vs Bought Salvaged Teak Donor House -->
+          <div class="mw-ref-showcase">
+            <div class="mw-ref-photo-card">
+              <div class="mw-ref-img-wrap">
+                <img src="assets/reference-house.jpg" alt="Target Modern Tropical Facade" loading="lazy" />
+                <span class="mw-photo-chip"><span class="mw-chip-dot"></span><span data-i18n="chip_target">Target Exterior</span></span>
+              </div>
+              <div class="mw-ref-caption">
+                <h4 data-i18n="cap_target_t">Target Architectural Facade</h4>
+                <p data-i18n="cap_target_p">Charcoal 22° standing-seam hip roof, full-height terracotta brick pier (B5), vertical teak sun louvers, left SUV carport &amp; right Frangipani planter.</p>
+              </div>
+            </div>
+
+            <div class="mw-ref-photo-card">
+              <div class="mw-ref-img-wrap">
+                <img src="assets/donor-teak-house.jpg" alt="Bought Salvaged Antique Teak House" loading="lazy" />
+                <span class="mw-photo-chip gold"><span class="mw-chip-dot"></span><span data-i18n="chip_donor">Salvaged Teak Stock</span></span>
+              </div>
+              <div class="mw-ref-caption">
+                <h4 data-i18n="cap_donor_t">Dismantled Donor Teak House (In Yard)</h4>
+                <p data-i18n="cap_donor_p">Supplies all 18+1 seasoned 8"×8" antique teak posts, clamped twin floor girders, 2"×5" joists, wide teak floorboards, and hip-roof rafters.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="mw-footer no-print">
+    <div class="mw-container mw-footer-inner">
+      <div class="mw-footer-left">
+        <span class="mw-brand-name">House<span>Plan</span></span>
+        <span class="mw-dot-sep">·</span>
+        <span data-i18n="footer_note">46'-0" × 22'-0" Two-Story Salvaged-Teak Residence on 86'-0" × 28'-0" East Plot</span>
+      </div>
+      <div class="mw-footer-right mw-mono">
+        <span>DRC Verified · 100% Vector SVG &amp; 5120px PNG</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Image Lightbox Modal -->
+  <div class="mw-lightbox hidden no-print" id="imgLightbox" role="dialog" aria-modal="true" aria-label="Full resolution sheet preview">
+    <div class="mw-lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="mw-lightbox-panel">
+      <div class="mw-lightbox-bar">
+        <div class="mw-lightbox-meta">
+          <span class="mw-index-chip"><span class="mw-chip-dot"></span><span id="lbCode" class="mw-mono">A-00</span></span>
+          <strong id="lbTitle">Sheet Preview</strong>
+        </div>
+        <div class="mw-lightbox-actions">
+          <a id="lbDownloadBtn" href="#" download class="mw-compact-pill primary">
+            <span data-i18n="lb_download">Download Ultra-HD PNG</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14" /></svg>
+          </a>
+          <button type="button" class="mw-island-keycap" id="lbCloseBtn" title="Close (Esc)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="mw-lightbox-body">
+        <img id="lbImage" src="" alt="Ultra-HD Architectural Drawing" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Bottom-Right Back-to-Top Hardware Keycap -->
+  <a href="#top" class="mw-backtotop mw-island-keycap no-print" id="btnBackToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6" />
+    </svg>
+  </a>
+
+  <script src="js/cad-primitives.js"></script>
+  <script src="js/sheets-plan.js"></script>
+  <script src="js/sheets-upper-elev.js"></script>
+  <script src="js/sheet-teak.js"></script>
+  <script src="js/viewer-3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

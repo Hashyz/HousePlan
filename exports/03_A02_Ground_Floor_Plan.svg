@@ -1,0 +1,971 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1240" width="1800" height="1240">
+        
+      <style>
+        svg {
+          font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+          background: #FCFBF7;
+        }
+        .cad-mono {
+          font-family: Consolas, "SFMono-Regular", "Courier New", monospace;
+        }
+        .layer-grid { display: inline; }
+        .layer-dims { display: inline; }
+        .layer-furn { display: inline; }
+        
+      </style>
+      <defs>
+        <!-- Diagonal Concrete Hatch -->
+        <pattern id="pat-concrete" width="12" height="12" patternUnits="userSpaceOnUse">
+          <rect width="12" height="12" fill="#D5E2EE" />
+          <path d="M0,12 L12,0 M-3,3 L3,-3 M9,15 L15,9" stroke="#64748B" stroke-width="0.65" stroke-opacity="0.55" />
+          <circle cx="4" cy="3" r="0.7" fill="#64748B" fill-opacity="0.5" />
+          <circle cx="9" cy="8" r="0.6" fill="#64748B" fill-opacity="0.5" />
+        </pattern>
+
+        <!-- Red Brick Masonry Hatch -->
+        <pattern id="pat-brick" width="14" height="8" patternUnits="userSpaceOnUse">
+          <rect width="14" height="8" fill="#C6583A" />
+          <path d="M0,0 H14 M0,4 H14 M7,0 V4 M0,4 V8 M14,4 V8" stroke="#7A2E19" stroke-width="0.75" stroke-opacity="0.75" />
+        </pattern>
+
+        <!-- Section Cut Brick / Masonry -->
+        <pattern id="pat-masonry-cut" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="8" height="8" fill="#AEB8C2" />
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#141C24" stroke-width="1.1" stroke-opacity="0.45" />
+          <line x1="4" y1="0" x2="4" y2="8" stroke="#141C24" stroke-width="0.6" stroke-opacity="0.35" />
+        </pattern>
+
+        <!-- Compacted Earth / Subgrade Hatch -->
+        <pattern id="pat-earth" width="16" height="16" patternUnits="userSpaceOnUse">
+          <rect width="16" height="16" fill="#E6DDD0" />
+          <path d="M0,16 L16,0 M0,8 L8,0 M8,16 L16,8" stroke="#64748B" stroke-width="0.75" stroke-opacity="0.48" />
+        </pattern>
+
+        <!-- Grass Jointed Driveway Pavers -->
+        <pattern id="pat-pavers" width="18" height="12" patternUnits="userSpaceOnUse">
+          <rect width="18" height="12" fill="#E2EEDB" />
+          <rect x="1.5" y="1.5" width="15" height="9" rx="1" fill="#DFDDD6" stroke="#64748B" stroke-width="0.55" stroke-opacity="0.6" />
+        </pattern>
+
+        <!-- Ceramic Wet Tile Grid (Bath / Laundry) -->
+        <pattern id="pat-tile" width="10" height="10" patternUnits="userSpaceOnUse">
+          <rect width="10" height="10" fill="#E4F0F6" />
+          <path d="M10,0 L0,0 0,10" fill="none" stroke="#64748B" stroke-width="0.45" stroke-opacity="0.45" />
+        </pattern>
+
+        <!-- Warm Teak Timber Plank Texture -->
+        <pattern id="pat-timber" width="20" height="7" patternUnits="userSpaceOnUse">
+          <rect width="20" height="7" fill="#C88D55" />
+          <line x1="0" y1="3.5" x2="20" y2="3.5" stroke="#78471E" stroke-width="0.55" stroke-opacity="0.55" />
+          <line x1="0" y1="7" x2="20" y2="7" stroke="#78471E" stroke-width="0.7" stroke-opacity="0.65" />
+        </pattern>
+
+        <!-- Timber Decking Light -->
+        <pattern id="pat-deck" width="16" height="6" patternUnits="userSpaceOnUse">
+          <rect width="16" height="6" fill="#E8CFAF" />
+          <line x1="0" y1="6" x2="16" y2="6" stroke="#78471E" stroke-width="0.55" stroke-opacity="0.45" />
+        </pattern>
+
+        <!-- Standing Seam Metal Roof Gradient -->
+        <linearGradient id="grad-roof" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3E4854" />
+          <stop offset="100%" stop-color="#2B333C" />
+        </linearGradient>
+
+        <!-- Elevation Sky Backdrop -->
+        <linearGradient id="grad-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E9F2F9" />
+          <stop offset="100%" stop-color="#F9F7F1" />
+        </linearGradient>
+
+        <!-- Window Glass Reflection -->
+        <linearGradient id="grad-glass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2C4257" />
+          <stop offset="48%" stop-color="#CFE8F7" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#2C4257" />
+        </linearGradient>
+      </defs>
+    
+        <!-- Sheet Paper Background -->
+        <rect x="0" y="0" width="1800" height="1240" fill="#FCFBF7" />
+
+        <!-- Outer & Inner CAD Sheet Border -->
+        <rect x="22" y="22" width="1756" height="1196" fill="none" stroke="#18222D" stroke-width="2.4" />
+        <rect x="27" y="27" width="1746" height="1186" fill="none" stroke="#18222D" stroke-width="0.85" />
+        <text x="133.5" y="16" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">1</text><text x="133.5" y="1233" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">1</text><text x="352.5" y="16" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">2</text><text x="352.5" y="1233" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">2</text><text x="571.5" y="16" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">3</text><text x="571.5" y="1233" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">3</text><text x="790.5" y="16" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">4</text><text x="790.5" y="1233" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">4</text><text x="1009.5" y="16" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">5</text><text x="1009.5" y="1233" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">5</text><text x="1228.5" y="16" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">6</text><text x="1228.5" y="1233" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">6</text><text x="1447.5" y="16" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">7</text><text x="1447.5" y="1233" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">7</text><text x="1666.5" y="16" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">8</text><text x="1666.5" y="1233" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">8</text><text x="12" y="146.2" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">A</text><text x="1788" y="146.2" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">A</text><text x="12" y="384.6" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">B</text><text x="1788" y="384.6" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">B</text><text x="12" y="623" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">C</text><text x="1788" y="623" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">C</text><text x="12" y="861.4" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">D</text><text x="1788" y="861.4" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">D</text><text x="12" y="1099.8" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">E</text><text x="1788" y="1099.8" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" class="cad-mono">E</text>
+
+        <!-- Main Drawing Canvas Frame -->
+        <g id="drawing-body">
+          
+      <text x="125" y="49" fill="#16202A" font-size="15" font-weight="800" letter-spacing="0.6">GROUND FLOOR PLAN — EL +2'-6" FFL (46'-0" × 22'-0")</text>
+      <text x="125" y="67" fill="#364554" font-size="10.8" font-weight="600">Integrated SUV Carport (+0'-6"), Stepped Porch, Great Room, Kitchen, Common Bath, Stair &amp; Guest Bedroom</text>
+      <g id="ground-floor-group"><g class="layer-grid">
+        <line x1="258.1" y1="154" x2="258.1" y2="1053.2" stroke="#C0392B" stroke-width="0.85" stroke-dasharray="11 4 2.5 4" stroke-opacity="0.78" />
+        <circle cx="258.1" cy="142.5" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+        <text x="258.1" y="146.5" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">A</text>
+      
+          <circle cx="258.1" cy="1064.7" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+          <text x="258.1" y="1068.7" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">A</text>
+        
+        <line x1="428.2" y1="154" x2="428.2" y2="1053.2" stroke="#C0392B" stroke-width="0.85" stroke-dasharray="11 4 2.5 4" stroke-opacity="0.78" />
+        <circle cx="428.2" cy="142.5" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+        <text x="428.2" y="146.5" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">B</text>
+      
+          <circle cx="428.2" cy="1064.7" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+          <text x="428.2" y="1068.7" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">B</text>
+        
+        <line x1="598.3" y1="154" x2="598.3" y2="1053.2" stroke="#C0392B" stroke-width="0.85" stroke-dasharray="11 4 2.5 4" stroke-opacity="0.78" />
+        <circle cx="598.3" cy="142.5" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+        <text x="598.3" y="146.5" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">C</text>
+      
+          <circle cx="598.3" cy="1064.7" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+          <text x="598.3" y="1068.7" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">C</text>
+        
+        <line x1="192" y1="236.1" x2="648.4" y2="236.1" stroke="#C0392B" stroke-width="0.85" stroke-dasharray="11 4 2.5 4" stroke-opacity="0.78" />
+        <circle cx="180.5" cy="236.1" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+        <text x="180.5" y="240.1" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">1</text>
+      
+          <circle cx="659.9" cy="236.1" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+          <text x="659.9" y="240.1" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">1</text>
+        
+        <line x1="192" y1="438.6" x2="648.4" y2="438.6" stroke="#C0392B" stroke-width="0.85" stroke-dasharray="11 4 2.5 4" stroke-opacity="0.78" />
+        <circle cx="180.5" cy="438.6" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+        <text x="180.5" y="442.6" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">2</text>
+      
+          <circle cx="659.9" cy="438.6" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+          <text x="659.9" y="442.6" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">2</text>
+        
+        <line x1="192" y1="705.9" x2="648.4" y2="705.9" stroke="#C0392B" stroke-width="0.85" stroke-dasharray="11 4 2.5 4" stroke-opacity="0.78" />
+        <circle cx="180.5" cy="705.9" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+        <text x="180.5" y="709.9" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">3</text>
+      
+          <circle cx="659.9" cy="705.9" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+          <text x="659.9" y="709.9" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">3</text>
+        
+        <line x1="192" y1="876" x2="648.4" y2="876" stroke="#C0392B" stroke-width="0.85" stroke-dasharray="11 4 2.5 4" stroke-opacity="0.78" />
+        <circle cx="180.5" cy="876" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+        <text x="180.5" y="880" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">4</text>
+      
+          <circle cx="659.9" cy="876" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+          <text x="659.9" y="880" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">4</text>
+        
+        <line x1="192" y1="965.1" x2="648.4" y2="965.1" stroke="#C0392B" stroke-width="0.85" stroke-dasharray="11 4 2.5 4" stroke-opacity="0.78" />
+        <circle cx="180.5" cy="965.1" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+        <text x="180.5" y="969.1" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">5</text>
+      
+          <circle cx="659.9" cy="965.1" r="11.5" fill="#FCFBF7" stroke="#C0392B" stroke-width="1.35" />
+          <text x="659.9" y="969.1" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="700" class="cad-mono">5</text>
+        </g>
+      <!-- Rear Covered Laundry Apron Slice (by = -4..0, bx = 0..11) -->
+      <rect x="250" y="166.44" width="178.2" height="61.56" fill="url(#pat-tile)" class="fill-zone" stroke="#364554" stroke-width="0.9" />
+      <!-- Rear 4 Steps down from Kitchen (+2'-6" -> +0'-6") aligned directly with Door D3 (bx = 6.95..9.85) -->
+      <rect x="359.35" y="185.88" width="53.46" height="42.12" fill="#EDE6DA" stroke="#16202A" stroke-width="0.9" />
+      <line x1="359.35" y1="196.41" x2="412.81" y2="196.41" stroke="#364554" stroke-width="0.7" />
+      <line x1="359.35" y1="206.94" x2="412.81" y2="206.94" stroke="#364554" stroke-width="0.7" />
+      <line x1="359.35" y1="217.47" x2="412.81" y2="217.47" stroke="#364554" stroke-width="0.7" />
+
+      <!-- Front Entry 5 Concrete Risers on LEFT next to Brick Pier B5 (by = 46..49.6, bx = 12.0..17.5 = 5'-6" clear!) -->
+      <rect x="444.4" y="973.2" width="89.1" height="58.32" fill="#EDE6DA" class="fill-zone" stroke="#16202A" stroke-width="1.05" />
+      <line x1="444.4" y1="987.78" x2="533.5" y2="987.78" stroke="#364554" stroke-width="0.75" /><line x1="444.4" y1="1002.36" x2="533.5" y2="1002.36" stroke="#364554" stroke-width="0.75" /><line x1="444.4" y1="1016.94" x2="533.5" y2="1016.94" stroke="#364554" stroke-width="0.75" />
+
+      <!-- Front Red-Brick Planter Box Flush on FAR-RIGHT Edge (bx = 17.5..22.0, by = 45.1..49.6, concealing 5C pedestal!) & Frangipani Tree -->
+      <rect x="533.5" y="958.62" width="72.9" height="72.9" fill="url(#pat-brick)" class="fill-zone" stroke="#7A2E19" stroke-width="1.2" />
+      
+      <g class="fill-soft">
+        <circle cx="575.62" cy="995.88" r="38.07" fill="#88B772" fill-opacity="0.35" stroke="#3A662E" stroke-width="1.15" stroke-dasharray="4 2" />
+        <circle cx="593.89" cy="995.88" r="20.56" fill="#88B772" fill-opacity="0.48" stroke="#3A662E" stroke-width="0.8" /><circle cx="588.54" cy="1008.8" r="20.56" fill="#88B772" fill-opacity="0.48" stroke="#3A662E" stroke-width="0.8" /><circle cx="575.62" cy="1014.15" r="20.56" fill="#88B772" fill-opacity="0.48" stroke="#3A662E" stroke-width="0.8" /><circle cx="562.7" cy="1008.8" r="20.56" fill="#88B772" fill-opacity="0.48" stroke="#3A662E" stroke-width="0.8" /><circle cx="557.35" cy="995.88" r="20.56" fill="#88B772" fill-opacity="0.48" stroke="#3A662E" stroke-width="0.8" /><circle cx="562.7" cy="982.96" r="20.56" fill="#88B772" fill-opacity="0.48" stroke="#3A662E" stroke-width="0.8" /><circle cx="575.62" cy="977.61" r="20.56" fill="#88B772" fill-opacity="0.48" stroke="#3A662E" stroke-width="0.8" /><circle cx="588.54" cy="982.96" r="20.56" fill="#88B772" fill-opacity="0.48" stroke="#3A662E" stroke-width="0.8" />
+        <circle cx="575.62" cy="995.88" r="5.33" fill="#78471E" />
+        
+        <circle cx="564.96" cy="987.5" r="2.6" fill="#F4A261" />
+        <circle cx="587.8" cy="991.31" r="2.3" fill="#F4A261" />
+        <circle cx="578.67" cy="1008.82" r="2.5" fill="#F4A261" />
+      
+      </g>
+    
+      <!-- North 3'-0" Side Garden Gate cleanly outside house in right setback (bx = 22.05..24.75) -->
+      <rect x="607.21" y="962.67" width="42.93" height="5.18" fill="#C88D55" stroke="#78471E" stroke-width="0.95" />
+    
+      <!-- Carport (bx = 0..11, by = 29.5..46.0, EL +0'-6") -->
+      <rect x="250" y="705.9" width="178.2" height="267.3" fill="url(#pat-pavers)" class="fill-zone" stroke="#364554" stroke-width="1" />
+
+      <!-- Covered Front Entry Porch (bx = 11..22, by = 40..46, EL +2'-6") -->
+      <rect x="428.2" y="876" width="178.2" height="97.2" fill="#EDE6DA" class="fill-zone" stroke="#16202A" stroke-width="1.1" />
+
+      <!-- Enclosed Interior Main Floor Slab (Living, Dining, Central Hall: EL +2'-6") -->
+      <rect x="428.2" y="438.6" width="178.2" height="437.4" fill="#FFFFFF" class="fill-zone" />
+      <rect x="371.5" y="438.6" width="56.7" height="267.3" fill="#FFFFFF" class="fill-zone" />
+
+      <!-- Kitchen Floor (bx = 0..10.5, by = 0..13) -->
+      <rect x="250" y="228" width="170.1" height="210.6" fill="#EDE6DA" class="fill-zone" />
+
+      <!-- Ground Floor Bedroom 1 Salvaged Wide Teak Floor (bx = 10.5..22, by = 0..13) -->
+      <rect x="420.1" y="228" width="186.3" height="210.6" fill="#F6ECDF" class="fill-zone" />
+
+      <!-- Common Bathroom 1 Ceramic Tile Floor (bx = 0..7.5, by = 13..18.2) -->
+      <rect x="250" y="438.6" width="121.5" height="84.24" fill="url(#pat-tile)" class="fill-zone" />
+    
+      <line x1="250" y1="973.2" x2="606.4" y2="973.2" stroke="#C6583A" stroke-width="1.2" stroke-dasharray="6 3" />
+    
+      <g>
+        <!-- Flat 3'-0" Arrival/Departure Landing (by = 18.45..21.35) -->
+        <rect x="262.15" y="526.89" width="109.35" height="46.98" fill="#FFFFFF" class="fill-zone" stroke="#64748B" stroke-width="0.6" />
+        <!-- Active Treads & Half-Landing Box (by = 21.35..29.10) -->
+        <rect x="262.15" y="573.87" width="109.35" height="125.55" fill="#E8CFAF" fill-opacity="0.55" class="fill-zone" stroke="#364554" stroke-width="0.95" />
+        <line x1="319.17" y1="573.87" x2="371.5" y2="573.87" stroke="#364554" stroke-width="0.95" /><line x1="262.15" y1="573.87" x2="314.48" y2="573.87" stroke="#364554" stroke-width="0.95" /><line x1="319.17" y1="587.37" x2="371.5" y2="587.37" stroke="#364554" stroke-width="0.95" /><line x1="262.15" y1="587.37" x2="314.48" y2="587.37" stroke="#364554" stroke-width="0.95" /><line x1="319.17" y1="600.87" x2="371.5" y2="600.87" stroke="#364554" stroke-width="0.95" /><line x1="262.15" y1="600.87" x2="314.48" y2="600.87" stroke="#364554" stroke-width="0.95" /><line x1="319.17" y1="614.37" x2="371.5" y2="614.37" stroke="#364554" stroke-width="0.95" /><line x1="262.15" y1="614.37" x2="314.48" y2="614.37" stroke="#364554" stroke-width="0.95" /><line x1="319.17" y1="627.87" x2="371.5" y2="627.87" stroke="#364554" stroke-width="0.95" /><line x1="262.15" y1="627.87" x2="314.48" y2="627.87" stroke="#364554" stroke-width="0.95" /><line x1="319.17" y1="641.37" x2="371.5" y2="641.37" stroke="#364554" stroke-width="0.95" /><line x1="262.15" y1="641.37" x2="314.48" y2="641.37" stroke="#364554" stroke-width="0.95" /><line x1="319.17" y1="654.87" x2="371.5" y2="654.87" stroke="#364554" stroke-width="0.95" /><line x1="262.15" y1="654.87" x2="314.48" y2="654.87" stroke="#364554" stroke-width="0.95" />
+      <line x1="316.83" y1="654.87" x2="316.83" y2="699.42" stroke="#364554" stroke-width="0.95" />
+      <line x1="319.17" y1="654.87" x2="371.5" y2="699.42" stroke="#64748B" stroke-width="0.75" />
+      <line x1="314.48" y1="654.87" x2="262.15" y2="699.42" stroke="#64748B" stroke-width="0.75" />
+    
+        <!-- Center Salvaged Teak Balustrade + Right Corridor Guardrail (by = 21.35..29.10) -->
+        <rect x="314.48" y="573.87" width="4.7" height="84" fill="#C88D55" stroke="#141C24" stroke-width="1.05" />
+        <line x1="371.5" y1="573.87" x2="371.5" y2="699.42" stroke="#141C24" stroke-width="2.2" />
+        <!-- Travel Path Arrow: Enter from Hallway -> +Y on Inner Flight -> Turn Half-Landing -> -Y on Outer Flight -> Flat Landing -->
+        <polyline points="345.34,567.87 345.34,677.15 288.31,677.15 288.31,567.87"
+          fill="none" stroke="#C6583A" stroke-width="1.35" />
+        <polygon points="288.31,562.87 284.51,569.87 292.11,569.87" fill="#C6583A" />
+        <rect x="266.15" y="531.89" width="101.35" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.9" />
+        <text x="316.83" y="540.89" text-anchor="middle" fill="#16202A" font-size="8.0" font-weight="800" class="cad-mono">UP 18R • 3'-6" HALL →</text>
+      </g>
+    
+      <rect x="373.93" y="705.9" width="46.17" height="32.4" fill="#EDE6DA" stroke="#16202A" stroke-width="0.95" />
+      <line x1="373.93" y1="716.59" x2="420.1" y2="716.59" stroke="#364554" stroke-width="0.7" />
+      <line x1="373.93" y1="727.45" x2="420.1" y2="727.45" stroke="#364554" stroke-width="0.7" />
+    <g class="layer-furn">
+      <g class="layer-furn">
+        <!-- Body -->
+        <rect x="290.5" y="720.48" width="92.34" height="191.16" rx="20.31" fill="#FFFFFF" fill-opacity="0.88" stroke="#485868" stroke-width="1.4" />
+        <!-- Tires -->
+        <rect x="288.5" y="747.24" width="2.5" height="28.67" rx="1" fill="#16202A" />
+        <rect x="382.34" y="747.24" width="2.5" height="28.67" rx="1" fill="#16202A" />
+        <rect x="288.5" y="858.12" width="2.5" height="28.67" rx="1" fill="#16202A" />
+        <rect x="382.34" y="858.12" width="2.5" height="28.67" rx="1" fill="#16202A" />
+        <!-- Hood & Windshield (Front facing down toward East street) -->
+        <path d="M 301.58 846.65 L 371.76 846.65 L 364.37 819.88 L 308.97 819.88 Z" fill="#CFE8F7" stroke="#485868" stroke-width="1" />
+        <!-- Roof & Rear Glass -->
+        <rect x="307.12" y="762.54" width="59.1" height="57.35" rx="3" fill="none" stroke="#485868" stroke-width="0.95" />
+        <path d="M 307.12 762.54 L 366.22 762.54 L 369.91 745.33 L 303.43 745.33 Z" fill="#CFE8F7" stroke="#485868" stroke-width="0.9" />
+        <!-- Headlights at bottom (front) -->
+        <rect x="301.58" y="908.64" width="18.47" height="2.2" rx="1" fill="#C6583A" />
+        <rect x="353.29" y="908.64" width="18.47" height="2.2" rx="1" fill="#C6583A" />
+      </g>
+    
+      <rect x="454.12" y="657.3" width="126.36" height="123.12" rx="3" fill="none" stroke="#64748B" stroke-width="0.7" stroke-dasharray="3 2" />
+      <rect x="546.46" y="660.54" width="42.12" height="116.64" rx="2.5" fill="#FBF9F5" stroke="#485868" stroke-width="1.15" />
+      <rect x="493" y="660.54" width="53.46" height="38.88" rx="2.5" fill="#FBF9F5" stroke="#485868" stroke-width="1.15" />
+      <line x1="577.24" y1="663.78" x2="577.24" y2="773.94" stroke="#485868" stroke-width="0.8" />
+      <rect x="491.38" y="715.62" width="34.02" height="55.08" rx="2" fill="#E8CFAF" stroke="#485868" stroke-width="1" />
+      <rect x="435.49" y="710.76" width="20.25" height="74.52" rx="1.5" fill="#C88D55" fill-opacity="0.45" stroke="#485868" stroke-width="1" />
+    
+      <rect x="481.66" y="459.66" width="74.52" height="97.2" rx="3" fill="#E8CFAF" stroke="#485868" stroke-width="1.2" />
+      
+        <rect x="466.27" y="477.16" width="13.77" height="21.06" rx="2" fill="#FBF9F5" stroke="#485868" stroke-width="0.9" />
+        <rect x="557.8" y="477.16" width="13.77" height="21.06" rx="2" fill="#FBF9F5" stroke="#485868" stroke-width="0.9" />
+      
+        <rect x="466.27" y="519.92" width="13.77" height="21.06" rx="2" fill="#FBF9F5" stroke="#485868" stroke-width="0.9" />
+        <rect x="557.8" y="519.92" width="13.77" height="21.06" rx="2" fill="#FBF9F5" stroke="#485868" stroke-width="0.9" />
+      
+      <rect x="505.51" y="444.76" width="25.92" height="13.28" rx="2" fill="#FBF9F5" stroke="#485868" stroke-width="0.9" />
+      <rect x="505.51" y="558.48" width="25.92" height="13.28" rx="2" fill="#FBF9F5" stroke="#485868" stroke-width="0.9" />
+    
+      <path d="M 262.15 240.15 H 348.82 V 270.93 H 292.93 V 386.76 H 262.15 Z"
+        fill="#FBF9F5" stroke="#485868" stroke-width="1.1" />
+      <!-- Double Kitchen Sink under Rear Window (bx = 3.1..5.5) -->
+      <rect x="300.22" y="244.2" width="38.88" height="21.06" rx="1.5" fill="#CDE5F7" stroke="#485868" stroke-width="0.9" />
+      <line x1="319.66" y1="244.2" x2="319.66" y2="265.26" stroke="#485868" stroke-width="0.8" />
+      <!-- 4-Burner Stove along Left Wall -->
+      <rect x="264.9" y="300.9" width="24.3" height="37.26" rx="1.5" fill="#FFFFFF" stroke="#485868" stroke-width="0.95" />
+      <circle cx="271.87" cy="310.62" r="3.56" fill="none" stroke="#C6583A" stroke-width="1" />
+      <circle cx="282.72" cy="310.62" r="3.56" fill="none" stroke="#C6583A" stroke-width="1" />
+      <circle cx="271.87" cy="328.44" r="3.56" fill="none" stroke="#C6583A" stroke-width="1" />
+      <circle cx="282.72" cy="328.44" r="3.56" fill="none" stroke="#C6583A" stroke-width="1" />
+      <!-- Refrigerator (Bottom-Left of Kitchen) -->
+      <rect x="263.77" y="392.43" width="34.83" height="34.83" rx="2" fill="#FFFFFF" stroke="#485868" stroke-width="1.1" />
+      <text x="281.1" y="413.49" text-anchor="middle" fill="#64748B" font-size="7.5" font-weight="700" class="cad-mono">REF</text>
+    
+      <!-- Left Glass Shower Zone (bx = 0.75..2.85, by = 13.25..17.95) -->
+      <line x1="296.17" y1="442.65" x2="296.17" y2="518.79" stroke="#1E6091" stroke-width="1.2" stroke-dasharray="4 2" />
+      <circle cx="278.35" cy="480.72" r="2.8" fill="none" stroke="#64748B" stroke-width="0.9" />
+      <!-- WC on Top Wall (bx = 3.2..4.6) -->
+      <rect x="302.65" y="443.46" width="21.87" height="11.34" rx="1.5" fill="#FFFFFF" stroke="#485868" stroke-width="0.9" />
+      <ellipse cx="313.5" cy="463.71" rx="8.42" ry="11.02" fill="#FFFFFF" stroke="#485868" stroke-width="0.9" />
+      <!-- Vanity Basin on Top-Right Wall (bx = 5.05..7.1) -->
+      <rect x="331.81" y="443.46" width="33.21" height="20.25" rx="1.5" fill="#FFFFFF" stroke="#485868" stroke-width="0.95" />
+      <ellipse cx="348.5" cy="453.5" rx="9.4" ry="6.16" fill="#CDE5F7" stroke="#485868" stroke-width="0.8" />
+    
+      <g class="layer-furn">
+        <rect x="488.14" y="265.26" width="103.68" height="82.62" rx="3" fill="#FBF9F5" stroke="#485868" stroke-width="1.15" />
+        
+        <rect x="569.16" y="274.35" width="18.66" height="28.09" rx="2.5" fill="#FFFFFF" stroke="#485868" stroke-width="0.9" />
+        <rect x="569.16" y="310.7" width="18.66" height="28.09" rx="2.5" fill="#FFFFFF" stroke="#485868" stroke-width="0.9" />
+        <line x1="556.57" y1="265.26" x2="556.57" y2="347.88" stroke="#485868" stroke-width="0.85" />
+      
+      </g>
+    
+      <rect x="569.14" y="241.77" width="21.87" height="20.25" fill="#FBF9F5" stroke="#485868" stroke-width="0.9" />
+      <rect x="569.14" y="351.12" width="21.87" height="20.25" fill="#FBF9F5" stroke="#485868" stroke-width="0.9" />
+      <!-- Built-In Wardrobe (by = 0.85..6.8, 3'-4" clear above Bedroom 1 Door D2 swing!) -->
+      <rect x="425.28" y="241.77" width="29.16" height="97.2" fill="#E8CFAF" stroke="#485868" stroke-width="1" />
+      <line x1="425.28" y1="241.77" x2="454.44" y2="338.97" stroke="#64748B" stroke-width="0.6" />
+    </g>
+      <!-- Exterior 9" Perimeter Masonry Walls of Enclosed Ground Floor -->
+      <rect x="250" y="228" width="356.4" height="12.15" fill="#AEB8C2" stroke="#141C24" stroke-width="1.4" />               <!-- Rear Exterior Wall (Grid 1) -->
+      <rect x="250" y="228" width="12.15" height="477.9" fill="#AEB8C2" stroke="#141C24" stroke-width="1.4" />             <!-- Left South Wall (Kitchen, Bath, Stair) -->
+      <rect x="594.25" y="228" width="12.15" height="648" fill="#AEB8C2" stroke="#141C24" stroke-width="1.4" />            <!-- Right North Wall (GF Bed, Dining, Living) -->
+      <rect x="250" y="699.83" width="181.44" height="12.15" fill="#AEB8C2" stroke="#141C24" stroke-width="1.4" />              <!-- Carport Rear Wall (Grid 3) -->
+      <rect x="422.13" y="705.9" width="12.15" height="176.18" fill="#AEB8C2" stroke="#141C24" stroke-width="1.4" />         <!-- Living West/Carport-Side Exterior Wall (Grid B: 3->4) -->
+      <rect x="422.13" y="869.93" width="184.28" height="12.15" fill="#AEB8C2" stroke="#141C24" stroke-width="1.4" />           <!-- Main Front Entrance Wall (Grid 4, Right Bay) -->
+
+      <!-- Interior 5" Partition Walls -->
+      <rect x="258.1" y="435.2" width="340.2" height="6.8" fill="#AEB8C2" stroke="#141C24" stroke-width="1.4" />      <!-- Grid 2 Wall separating Kitchen & GF Bed from Bath/Hall/Dining -->
+      <rect x="416.7" y="236.1" width="6.8" height="202.5" fill="#AEB8C2" stroke="#141C24" stroke-width="1.4" />      <!-- Wall between Kitchen and GF Bedroom -->
+      <rect x="258.1" y="519.44" width="113.4" height="6.8" fill="#AEB8C2" stroke="#141C24" stroke-width="1.4" />       <!-- Wall between Common Bath 1 and N-S Stairwell -->
+      <rect x="368.1" y="438.6" width="6.8" height="87.48" fill="#AEB8C2" stroke="#141C24" stroke-width="1.4" />      <!-- Wall between Common Bath 1 and 3'-6" Flat Central Hall -->
+    
+      <!-- Central Red-Brick Feature Pier (bx = 10.0..12.0, by = 43.6..46.0) -->
+      <rect x="412" y="934.32" width="32.4" height="38.88" fill="url(#pat-brick)" stroke="#141C24" stroke-width="1.6" />
+      <!-- Carport Inner Trim Companion Post B5-W next to Brick Pier (from TP-13 offcut, matching reference photo!) -->
+      <rect x="396.61" y="957.81" width="12.31" height="12.31" fill="#C88D55" stroke="#78471E" stroke-width="1.2" />
+    <rect x="251.3" y="229.3" width="13.61" height="13.61" fill="#C88D55" stroke="#141C24" stroke-width="1.35" /><rect x="421.4" y="229.3" width="13.61" height="13.61" fill="#C88D55" stroke="#141C24" stroke-width="1.35" /><rect x="591.5" y="229.3" width="13.61" height="13.61" fill="#C88D55" stroke="#141C24" stroke-width="1.35" /><rect x="251.3" y="431.8" width="13.61" height="13.61" fill="#C88D55" stroke="#141C24" stroke-width="1.35" /><rect x="421.4" y="431.8" width="13.61" height="13.61" fill="#C88D55" stroke="#141C24" stroke-width="1.35" /><rect x="591.5" y="431.8" width="13.61" height="13.61" fill="#C88D55" stroke="#141C24" stroke-width="1.35" /><rect x="251.3" y="699.1" width="13.61" height="13.61" fill="#C88D55" stroke="#141C24" stroke-width="1.35" /><rect x="421.4" y="699.1" width="13.61" height="13.61" fill="#C88D55" stroke="#141C24" stroke-width="1.35" /><rect x="591.5" y="699.1" width="13.61" height="13.61" fill="#C88D55" stroke="#141C24" stroke-width="1.35" /><rect x="251.3" y="869.2" width="13.61" height="13.61" fill="#C88D55" stroke="#141C24" stroke-width="1.35" /><rect x="421.4" y="869.2" width="13.61" height="13.61" fill="#C88D55" stroke="#141C24" stroke-width="1.35" /><rect x="591.5" y="869.2" width="13.61" height="13.61" fill="#C88D55" stroke="#141C24" stroke-width="1.35" /><rect x="251.3" y="958.3" width="13.61" height="13.61" fill="#C88D55" stroke="#141C24" stroke-width="1.35" /><rect x="591.5" y="958.3" width="13.61" height="13.61" fill="#C88D55" stroke="#141C24" stroke-width="1.35" />
+      <!-- D1: Main Double Salvaged Teak Entrance Door (5'-0" wide at by = 40.0, bx = 12.35..17.35 — aligned straight w/ 5'-6" Left Steps!) -->
+      
+      <g>
+        <line x1="450.07" y1="876" x2="531.07" y2="876" stroke="#FCFBF7" stroke-width="8" />
+        <path d="M 490.57 876 A 40.5 40.5 0 0 1 450.07 835.5" fill="none" stroke="#64748B" stroke-width="0.9" stroke-dasharray="3 2" />
+        <path d="M 490.57 876 A 40.5 40.5 0 0 0 531.07 835.5" fill="none" stroke="#64748B" stroke-width="0.9" stroke-dasharray="3 2" />
+        <line x1="450.07" y1="876" x2="450.07" y2="835.5" stroke="#78471E" stroke-width="2.8" />
+        <line x1="531.07" y1="876" x2="531.07" y2="835.5" stroke="#78471E" stroke-width="2.8" />
+        
+          <circle cx="490.57" cy="853.73" r="8" fill="#FFFFFF" stroke="#C6583A" stroke-width="1.1" />
+          <text x="490.57" y="856.73" text-anchor="middle" fill="#C6583A" font-size="8.5" font-weight="700" class="cad-mono">D1</text>
+        
+      </g>
+    
+
+      <!-- D2: Carport Rainy-Day Side Entry Door into 3'-6" Flat Central Hall (by = 29.5, bx = 7.75..10.45) -->
+      
+      <g>
+        <line x1="375.55" y1="705.9" x2="419.29" y2="705.9" stroke="#FFFFFF" stroke-width="8.5" />
+        <path d="M 419.29 705.9 A 43.74 43.74 0 0 0 375.55 662.16" fill="none" stroke="#64748B" stroke-width="0.95" stroke-dasharray="3 2" />
+        <line x1="375.55" y1="705.9" x2="375.55" y2="662.16" stroke="#78471E" stroke-width="2.7" stroke-linecap="round" />
+        
+          <circle cx="391.63" cy="689.82" r="7.2" fill="#FFFFFF" stroke="#C6583A" stroke-width="1.05" />
+          <text x="391.63" y="692.72" text-anchor="middle" fill="#C6583A" font-size="8.0" font-weight="700" class="cad-mono">D2</text>
+        
+      </g>
+    
+
+      <!-- D2: Enclosed Odor-Control Kitchen Door from 3'-6" Flat Central Hall (by = 13.0, bx = 7.65..10.20) -->
+      
+      <g>
+        <line x1="373.93" y1="438.6" x2="415.24" y2="438.6" stroke="#EDE6DA" stroke-width="8.5" />
+        <path d="M 373.93 438.6 A 41.31 41.31 0 0 1 415.24 397.29" fill="none" stroke="#64748B" stroke-width="0.95" stroke-dasharray="3 2" />
+        <line x1="415.24" y1="438.6" x2="415.24" y2="397.29" stroke="#78471E" stroke-width="2.7" stroke-linecap="round" />
+        
+          <circle cx="400.05" cy="423.41" r="7.2" fill="#FFFFFF" stroke="#C6583A" stroke-width="1.05" />
+          <text x="400.05" y="426.31" text-anchor="middle" fill="#C6583A" font-size="8.0" font-weight="700" class="cad-mono">D2</text>
+        
+      </g>
+    
+
+      <!-- D3: Kitchen Rear Backyard Laundry Door (by = 0.375, bx = 6.95..9.80, completely clear of L-counter at 6.10!) -->
+      
+      <g>
+        <line x1="362.59" y1="234.08" x2="408.76" y2="234.08" stroke="#EDE6DA" stroke-width="8.5" />
+        <path d="M 362.59 234.08 A 46.17 46.17 0 0 0 408.76 280.24" fill="none" stroke="#64748B" stroke-width="0.95" stroke-dasharray="3 2" />
+        <line x1="408.76" y1="234.08" x2="408.76" y2="280.24" stroke="#78471E" stroke-width="2.7" stroke-linecap="round" />
+        
+          <circle cx="391.78" cy="251.05" r="7.2" fill="#FFFFFF" stroke="#C6583A" stroke-width="1.05" />
+          <text x="391.78" y="253.95" text-anchor="middle" fill="#C6583A" font-size="8.0" font-weight="700" class="cad-mono">D3</text>
+        
+      </g>
+    
+
+      <!-- D2: Ground-Floor Bedroom 1 Door (by = 13.0, bx = 11.75..14.55, clears Column B2 & Wardrobe!) -->
+      
+      <g>
+        <line x1="440.35" y1="438.6" x2="485.71" y2="438.6" stroke="#F6ECDF" stroke-width="8.5" />
+        <path d="M 485.71 438.6 A 45.36 45.36 0 0 0 440.35 393.24" fill="none" stroke="#64748B" stroke-width="0.95" stroke-dasharray="3 2" />
+        <line x1="440.35" y1="438.6" x2="440.35" y2="393.24" stroke="#78471E" stroke-width="2.7" stroke-linecap="round" />
+        
+          <circle cx="457.03" cy="421.92" r="7.2" fill="#FFFFFF" stroke="#C6583A" stroke-width="1.05" />
+          <text x="457.03" y="424.82" text-anchor="middle" fill="#C6583A" font-size="8.0" font-weight="700" class="cad-mono">D2</text>
+        
+      </g>
+    
+
+      <!-- D4: Common Bath 1 Door from 3'-6" Central Hall (bx = 7.5, by = 15.4..17.8) -->
+      
+      <g>
+        <line x1="371.5" y1="477.48" x2="371.5" y2="516.36" stroke="#E4F0F6" stroke-width="8.5" />
+        <path d="M 371.5 477.48 A 38.88 38.88 0 0 0 332.62 516.36" fill="none" stroke="#64748B" stroke-width="0.95" stroke-dasharray="3 2" />
+        <line x1="371.5" y1="516.36" x2="332.62" y2="516.36" stroke="#78471E" stroke-width="2.7" stroke-linecap="round" />
+        
+          <circle cx="357.2" cy="502.06" r="7.2" fill="#FFFFFF" stroke="#C6583A" stroke-width="1.05" />
+          <text x="357.2" y="504.96" text-anchor="middle" fill="#C6583A" font-size="8.0" font-weight="700" class="cad-mono">D4</text>
+        
+      </g>
+    
+
+      <!-- Windows along Cool North Garden Wall (Right: bx = 21.625) -->
+      
+      <g>
+        <rect x="594.25" y="679.98" width="12.15" height="93.96" fill="#CFE8F7" stroke="#141C24" stroke-width="1.05" />
+        <line x1="599.03" y1="679.98" x2="599.03" y2="773.94" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="601.63" y1="679.98" x2="601.63" y2="773.94" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="594.25" y1="726.96" x2="606.4" y2="726.96" stroke="#141C24" stroke-width="0.9" />
+        
+          <text x="616.4" y="729.96" text-anchor="middle" fill="#1E6091" font-size="8" font-weight="700" class="cad-mono">W1</text>
+        
+      </g>
+    
+      
+      <g>
+        <rect x="594.25" y="478.29" width="12.15" height="89.1" fill="#CFE8F7" stroke="#141C24" stroke-width="1.05" />
+        <line x1="599.03" y1="478.29" x2="599.03" y2="567.39" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="601.63" y1="478.29" x2="601.63" y2="567.39" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="594.25" y1="522.84" x2="606.4" y2="522.84" stroke="#141C24" stroke-width="0.9" />
+        
+          <text x="616.4" y="525.84" text-anchor="middle" fill="#1E6091" font-size="8" font-weight="700" class="cad-mono">W1</text>
+        
+      </g>
+    
+      
+      <g>
+        <rect x="594.25" y="278.22" width="12.15" height="81" fill="#CFE8F7" stroke="#141C24" stroke-width="1.05" />
+        <line x1="599.03" y1="278.22" x2="599.03" y2="359.22" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="601.63" y1="278.22" x2="601.63" y2="359.22" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="594.25" y1="318.72" x2="606.4" y2="318.72" stroke="#141C24" stroke-width="0.9" />
+        
+          <text x="616.4" y="321.72" text-anchor="middle" fill="#1E6091" font-size="8" font-weight="700" class="cad-mono">W1</text>
+        
+      </g>
+    
+
+      <!-- Windows along Rear West Wall (by = 0.375) -->
+      
+      <g>
+        <rect x="285.64" y="228" width="61.56" height="12.15" fill="#CFE8F7" stroke="#141C24" stroke-width="1.05" />
+        <line x1="285.64" y1="232.77" x2="347.2" y2="232.77" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="285.64" y1="235.38" x2="347.2" y2="235.38" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="316.42" y1="228" x2="316.42" y2="240.15" stroke="#141C24" stroke-width="0.9" />
+        
+          <text x="316.42" y="224" text-anchor="middle" fill="#1E6091" font-size="8" font-weight="700" class="cad-mono">W2</text>
+        
+      </g>
+    
+      
+      <g>
+        <rect x="482.47" y="228" width="72.9" height="12.15" fill="#CFE8F7" stroke="#141C24" stroke-width="1.05" />
+        <line x1="482.47" y1="232.77" x2="555.37" y2="232.77" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="482.47" y1="235.38" x2="555.37" y2="235.38" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="518.92" y1="228" x2="518.92" y2="240.15" stroke="#141C24" stroke-width="0.9" />
+        
+          <text x="518.92" y="224" text-anchor="middle" fill="#1E6091" font-size="8" font-weight="700" class="cad-mono">W2</text>
+        
+      </g>
+    
+
+      <!-- Windows along Left South Wall (bx = 0.375): Stairwell & Bath Louver & Kitchen -->
+      
+      <g>
+        <rect x="250" y="598.98" width="12.15" height="61.56" fill="#CFE8F7" stroke="#141C24" stroke-width="1.05" />
+        <line x1="254.77" y1="598.98" x2="254.77" y2="660.54" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="257.38" y1="598.98" x2="257.38" y2="660.54" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="250" y1="629.76" x2="262.15" y2="629.76" stroke="#141C24" stroke-width="0.9" />
+        
+          <text x="240" y="632.76" text-anchor="middle" fill="#1E6091" font-size="8" font-weight="700" class="cad-mono">W3</text>
+        
+      </g>
+    
+      
+      <g>
+        <rect x="250" y="462.9" width="12.15" height="35.64" fill="#CFE8F7" stroke="#141C24" stroke-width="1.05" />
+        <line x1="254.77" y1="462.9" x2="254.77" y2="498.54" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="257.38" y1="462.9" x2="257.38" y2="498.54" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="250" y1="480.72" x2="262.15" y2="480.72" stroke="#141C24" stroke-width="0.9" />
+        
+          <text x="240" y="483.72" text-anchor="middle" fill="#1E6091" font-size="8" font-weight="700" class="cad-mono">W4</text>
+        
+      </g>
+    
+      
+      <g>
+        <rect x="250" y="328.44" width="12.15" height="51.84" fill="#CFE8F7" stroke="#141C24" stroke-width="1.05" />
+        <line x1="254.77" y1="328.44" x2="254.77" y2="380.28" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="257.38" y1="328.44" x2="257.38" y2="380.28" stroke="#1E6091" stroke-width="0.95" />
+        <line x1="250" y1="354.36" x2="262.15" y2="354.36" stroke="#141C24" stroke-width="0.9" />
+        
+          <text x="240" y="357.36" text-anchor="middle" fill="#1E6091" font-size="8" font-weight="700" class="cad-mono">W2</text>
+        
+      </g>
+    
+    
+      
+      <g>
+        <text x="339.1" y="935.42" text-anchor="middle" fill="#16202A" font-size="10.6" font-weight="800" letter-spacing="0.3">COVERED CARPORT</text>
+        <text x="339.1" y="947.42" text-anchor="middle" fill="#364554" font-size="8.8" font-weight="600" class="cad-mono">11'-0&quot; × 16'-6&quot;</text>
+        
+          <text x="339.1" y="958.92" text-anchor="middle" fill="#C6583A" font-size="8" font-weight="700" class="cad-mono">EL +0'-6&quot;</text>
+        
+      </g>
+    
+      
+      <g>
+        <text x="493" y="917.6" text-anchor="middle" fill="#16202A" font-size="10.1" font-weight="800" letter-spacing="0.3">ENTRY PORCH</text>
+        <text x="493" y="929.6" text-anchor="middle" fill="#364554" font-size="8.8" font-weight="600" class="cad-mono">10'-0&quot; × 6'-0&quot;</text>
+        
+          <text x="493" y="941.1" text-anchor="middle" fill="#C6583A" font-size="8" font-weight="700" class="cad-mono">EL +2'-6&quot;</text>
+        
+      </g>
+    
+      
+      <g>
+        <text x="518.92" y="800.96" text-anchor="middle" fill="#16202A" font-size="10.6" font-weight="800" letter-spacing="0.3">LIVING ROOM</text>
+        <text x="518.92" y="812.96" text-anchor="middle" fill="#364554" font-size="8.8" font-weight="600" class="cad-mono">11'-0&quot; × 15'-0&quot;</text>
+        
+          <text x="518.92" y="824.46" text-anchor="middle" fill="#C6583A" font-size="8" font-weight="700" class="cad-mono">EL +2'-6&quot;</text>
+        
+      </g>
+    
+      
+      <g>
+        <text x="518.92" y="602.46" text-anchor="middle" fill="#16202A" font-size="10.6" font-weight="800" letter-spacing="0.3">DINING HALL</text>
+        <text x="518.92" y="614.46" text-anchor="middle" fill="#364554" font-size="8.8" font-weight="600" class="cad-mono">11'-0&quot; × 12'-0&quot;</text>
+        
+      </g>
+    
+      
+      <g>
+        <text x="345.58" y="337.64" text-anchor="middle" fill="#16202A" font-size="10.6" font-weight="800" letter-spacing="0.3">KITCHEN</text>
+        <text x="345.58" y="349.64" text-anchor="middle" fill="#364554" font-size="8.8" font-weight="600" class="cad-mono">10'-6&quot; × 13'-0&quot;</text>
+        
+          <text x="345.58" y="361.14" text-anchor="middle" fill="#C6583A" font-size="8" font-weight="700" class="cad-mono">EL +2'-6&quot;</text>
+        
+      </g>
+    
+      
+      <g>
+        <text x="535.12" y="394.34" text-anchor="middle" fill="#16202A" font-size="10.299999999999999" font-weight="800" letter-spacing="0.3">BEDROOM 1 (GUEST)</text>
+        <text x="535.12" y="406.34" text-anchor="middle" fill="#364554" font-size="8.8" font-weight="600" class="cad-mono">11'-6&quot; × 13'-0&quot;</text>
+        
+          <text x="535.12" y="417.84" text-anchor="middle" fill="#C6583A" font-size="8" font-weight="700" class="cad-mono">EL +2'-6&quot;</text>
+        
+      </g>
+    
+      
+      <g>
+        <text x="320.47" y="488.25" text-anchor="middle" fill="#16202A" font-size="9.5" font-weight="800" letter-spacing="0.3">BATH 1</text>
+        <text x="320.47" y="500.25" text-anchor="middle" fill="#364554" font-size="8.100000000000001" font-weight="600" class="cad-mono">7'-6&quot;×5'-3&quot;</text>
+        
+      </g>
+    
+    
+      <g class="layer-dims">
+        
+        <line x1="250" y1="225" x2="250" y2="113" stroke="#1B4F72" stroke-width="0.75" stroke-opacity="0.65" />
+        <line x1="420.1" y1="225" x2="420.1" y2="113" stroke="#1B4F72" stroke-width="0.75" stroke-opacity="0.65" />
+      
+        <line x1="250" y1="118" x2="420.1" y2="118" stroke="#1B4F72" stroke-width="1" />
+        <line x1="245.8" y1="122.2" x2="254.2" y2="113.8" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="415.9" y1="122.2" x2="424.3" y2="113.8" stroke="#1B4F72" stroke-width="1.4" />
+        <rect x="284.48" y="110.44" width="101.14" height="14.49" rx="2.5" fill="#FCFBF7" />
+        <text x="335.05" y="121.57" text-anchor="middle" fill="#1B4F72" font-size="10.5" font-weight="600" class="cad-mono">10'-6&quot; KITCHEN</text>
+      </g>
+    
+      <g class="layer-dims">
+        
+        <line x1="420.1" y1="225" x2="420.1" y2="113" stroke="#1B4F72" stroke-width="0.75" stroke-opacity="0.65" />
+        <line x1="606.4" y1="225" x2="606.4" y2="113" stroke="#1B4F72" stroke-width="0.75" stroke-opacity="0.65" />
+      
+        <line x1="420.1" y1="118" x2="606.4" y2="118" stroke="#1B4F72" stroke-width="1" />
+        <line x1="415.9" y1="122.2" x2="424.3" y2="113.8" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="602.2" y1="122.2" x2="610.6" y2="113.8" stroke="#1B4F72" stroke-width="1.4" />
+        <rect x="456.17" y="110.44" width="114.16" height="14.49" rx="2.5" fill="#FCFBF7" />
+        <text x="513.25" y="121.57" text-anchor="middle" fill="#1B4F72" font-size="10.5" font-weight="600" class="cad-mono">11'-6&quot; BEDROOM 1</text>
+      </g>
+    
+      <g class="layer-dims">
+        
+        <line x1="250" y1="225" x2="250" y2="89" stroke="#1B4F72" stroke-width="0.75" stroke-opacity="0.65" />
+        <line x1="606.4" y1="225" x2="606.4" y2="89" stroke="#1B4F72" stroke-width="0.75" stroke-opacity="0.65" />
+      
+        <line x1="250" y1="94" x2="606.4" y2="94" stroke="#1B4F72" stroke-width="1.35" />
+        <line x1="245.8" y1="98.2" x2="254.2" y2="89.8" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="602.2" y1="98.2" x2="610.6" y2="89.8" stroke="#1B4F72" stroke-width="1.4" />
+        <rect x="334.54" y="86.08" width="187.32" height="15.18" rx="2.5" fill="#FCFBF7" />
+        <text x="428.2" y="97.74" text-anchor="middle" fill="#1B4F72" font-size="11" font-weight="700" class="cad-mono">22'-0&quot; OVERALL HOUSE WIDTH</text>
+      </g>
+    
+      <g class="layer-dims">
+        
+        <line x1="250" y1="1084.2" x2="250" y2="1094.2" stroke="#1B4F72" stroke-width="0.85" />
+        <line x1="412" y1="1084.2" x2="412" y2="1094.2" stroke="#1B4F72" stroke-width="0.85" />
+      
+        <line x1="250" y1="1089.2" x2="412" y2="1089.2" stroke="#1B4F72" stroke-width="1" />
+        <line x1="245.8" y1="1093.4" x2="254.2" y2="1085" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="407.8" y1="1093.4" x2="416.2" y2="1085" stroke="#1B4F72" stroke-width="1.4" />
+        <rect x="267.41" y="1081.64" width="127.18" height="14.49" rx="2.5" fill="#FCFBF7" />
+        <text x="331" y="1092.77" text-anchor="middle" fill="#1B4F72" font-size="10.5" font-weight="600" class="cad-mono">10'-0&quot; CARPORT BAY</text>
+      </g>
+    
+      <g class="layer-dims">
+        
+        <line x1="412" y1="1084.2" x2="412" y2="1094.2" stroke="#1B4F72" stroke-width="0.85" />
+        <line x1="444.4" y1="1084.2" x2="444.4" y2="1094.2" stroke="#1B4F72" stroke-width="0.85" />
+      
+        <line x1="412" y1="1089.2" x2="444.4" y2="1089.2" stroke="#1B4F72" stroke-width="1" />
+        <line x1="407.8" y1="1093.4" x2="416.2" y2="1085" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="440.2" y1="1093.4" x2="448.6" y2="1085" stroke="#1B4F72" stroke-width="1.4" />
+        <rect x="406.93" y="1081.64" width="42.55" height="14.49" rx="2.5" fill="#FCFBF7" />
+        <text x="428.2" y="1092.77" text-anchor="middle" fill="#1B4F72" font-size="10.5" font-weight="600" class="cad-mono">2'-0&quot;</text>
+      </g>
+    
+      <g class="layer-dims">
+        
+        <line x1="444.4" y1="1084.2" x2="444.4" y2="1094.2" stroke="#1B4F72" stroke-width="0.85" />
+        <line x1="606.4" y1="1084.2" x2="606.4" y2="1094.2" stroke="#1B4F72" stroke-width="0.85" />
+      
+        <line x1="444.4" y1="1089.2" x2="606.4" y2="1089.2" stroke="#1B4F72" stroke-width="1" />
+        <line x1="440.2" y1="1093.4" x2="448.6" y2="1085" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="602.2" y1="1093.4" x2="610.6" y2="1085" stroke="#1B4F72" stroke-width="1.4" />
+        <rect x="461.81" y="1081.64" width="127.18" height="14.49" rx="2.5" fill="#FCFBF7" />
+        <text x="525.4" y="1092.77" text-anchor="middle" fill="#1B4F72" font-size="10.5" font-weight="600" class="cad-mono">10'-0&quot; ENTRY PORCH</text>
+      </g>
+    
+      <g class="layer-dims">
+        
+        <line x1="153" y1="228" x2="163" y2="228" stroke="#1B4F72" stroke-width="0.85" />
+        <line x1="153" y1="438.6" x2="163" y2="438.6" stroke="#1B4F72" stroke-width="0.85" />
+      
+        <line x1="158" y1="228" x2="158" y2="438.6" stroke="#1B4F72" stroke-width="1" />
+        <line x1="153.8" y1="232.2" x2="162.2" y2="223.8" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="153.8" y1="442.8" x2="162.2" y2="434.4" stroke="#1B4F72" stroke-width="1.4" />
+        <g transform="translate(158, 333.3) rotate(-90)">
+          <rect x="-50.57" y="-7.56" width="101.14" height="14.49" rx="2.5" fill="#FCFBF7" />
+          <text x="0" y="3.57" text-anchor="middle" fill="#1B4F72" font-size="10.5" font-weight="600" class="cad-mono">13'-0&quot; KITCHEN</text>
+        </g>
+      </g>
+    
+      <g class="layer-dims">
+        
+        <line x1="153" y1="438.6" x2="163" y2="438.6" stroke="#1B4F72" stroke-width="0.85" />
+        <line x1="153" y1="522.84" x2="163" y2="522.84" stroke="#1B4F72" stroke-width="0.85" />
+      
+        <line x1="158" y1="438.6" x2="158" y2="522.84" stroke="#1B4F72" stroke-width="1" />
+        <line x1="153.8" y1="442.8" x2="162.2" y2="434.4" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="153.8" y1="527.04" x2="162.2" y2="518.64" stroke="#1B4F72" stroke-width="1.4" />
+        <g transform="translate(158, 480.72) rotate(-90)">
+          <rect x="-37.55" y="-7.56" width="75.1" height="14.49" rx="2.5" fill="#FCFBF7" />
+          <text x="0" y="3.57" text-anchor="middle" fill="#1B4F72" font-size="10.5" font-weight="600" class="cad-mono">5'-3&quot; BATH</text>
+        </g>
+      </g>
+    
+      <g class="layer-dims">
+        
+        <line x1="153" y1="522.84" x2="163" y2="522.84" stroke="#1B4F72" stroke-width="0.85" />
+        <line x1="153" y1="705.9" x2="163" y2="705.9" stroke="#1B4F72" stroke-width="0.85" />
+      
+        <line x1="158" y1="522.84" x2="158" y2="705.9" stroke="#1B4F72" stroke-width="1" />
+        <line x1="153.8" y1="527.04" x2="162.2" y2="518.64" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="153.8" y1="710.1" x2="162.2" y2="701.7" stroke="#1B4F72" stroke-width="1.4" />
+        <g transform="translate(158, 614.37) rotate(-90)">
+          <rect x="-44.06" y="-7.56" width="88.12" height="14.49" rx="2.5" fill="#FCFBF7" />
+          <text x="0" y="3.57" text-anchor="middle" fill="#1B4F72" font-size="10.5" font-weight="600" class="cad-mono">11'-3&quot; STAIR</text>
+        </g>
+      </g>
+    
+      <g class="layer-dims">
+        
+        <line x1="153" y1="705.9" x2="163" y2="705.9" stroke="#1B4F72" stroke-width="0.85" />
+        <line x1="153" y1="973.2" x2="163" y2="973.2" stroke="#1B4F72" stroke-width="0.85" />
+      
+        <line x1="158" y1="705.9" x2="158" y2="973.2" stroke="#1B4F72" stroke-width="1" />
+        <line x1="153.8" y1="710.1" x2="162.2" y2="701.7" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="153.8" y1="977.4" x2="162.2" y2="969" stroke="#1B4F72" stroke-width="1.4" />
+        <g transform="translate(158, 839.55) rotate(-90)">
+          <rect x="-50.57" y="-7.56" width="101.14" height="14.49" rx="2.5" fill="#FCFBF7" />
+          <text x="0" y="3.57" text-anchor="middle" fill="#1B4F72" font-size="10.5" font-weight="600" class="cad-mono">16'-6&quot; CARPORT</text>
+        </g>
+      </g>
+    
+      <g class="layer-dims">
+        
+        <line x1="247" y1="228" x2="123" y2="228" stroke="#1B4F72" stroke-width="0.75" stroke-opacity="0.65" />
+        <line x1="247" y1="973.2" x2="123" y2="973.2" stroke="#1B4F72" stroke-width="0.75" stroke-opacity="0.65" />
+      
+        <line x1="128" y1="228" x2="128" y2="973.2" stroke="#1B4F72" stroke-width="1.35" />
+        <line x1="123.8" y1="232.2" x2="132.2" y2="223.8" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="123.8" y1="977.4" x2="132.2" y2="969" stroke="#1B4F72" stroke-width="1.4" />
+        <g transform="translate(128, 600.6) rotate(-90)">
+          <rect x="-97.07" y="-7.92" width="194.14" height="15.18" rx="2.5" fill="#FCFBF7" />
+          <text x="0" y="3.74" text-anchor="middle" fill="#1B4F72" font-size="11" font-weight="700" class="cad-mono">46'-0&quot; OVERALL HOUSE LENGTH</text>
+        </g>
+      </g>
+    
+      <g class="layer-dims">
+        
+        <line x1="679.4" y1="228" x2="689.4" y2="228" stroke="#1B4F72" stroke-width="0.85" />
+        <line x1="679.4" y1="438.6" x2="689.4" y2="438.6" stroke="#1B4F72" stroke-width="0.85" />
+      
+        <line x1="684.4" y1="228" x2="684.4" y2="438.6" stroke="#1B4F72" stroke-width="1" />
+        <line x1="680.2" y1="232.2" x2="688.6" y2="223.8" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="680.2" y1="442.8" x2="688.6" y2="434.4" stroke="#1B4F72" stroke-width="1.4" />
+        <g transform="translate(684.4, 333.3) rotate(-90)">
+          <rect x="-57.08" y="-7.56" width="114.16" height="14.49" rx="2.5" fill="#FCFBF7" />
+          <text x="0" y="3.57" text-anchor="middle" fill="#1B4F72" font-size="10.5" font-weight="600" class="cad-mono">13'-0&quot; BEDROOM 1</text>
+        </g>
+      </g>
+    
+      <g class="layer-dims">
+        
+        <line x1="679.4" y1="438.6" x2="689.4" y2="438.6" stroke="#1B4F72" stroke-width="0.85" />
+        <line x1="679.4" y1="633" x2="689.4" y2="633" stroke="#1B4F72" stroke-width="0.85" />
+      
+        <line x1="684.4" y1="438.6" x2="684.4" y2="633" stroke="#1B4F72" stroke-width="1" />
+        <line x1="680.2" y1="442.8" x2="688.6" y2="434.4" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="680.2" y1="637.2" x2="688.6" y2="628.8" stroke="#1B4F72" stroke-width="1.4" />
+        <g transform="translate(684.4, 535.8) rotate(-90)">
+          <rect x="-47.31" y="-7.56" width="94.63" height="14.49" rx="2.5" fill="#FCFBF7" />
+          <text x="0" y="3.57" text-anchor="middle" fill="#1B4F72" font-size="10.5" font-weight="600" class="cad-mono">12'-0&quot; DINING</text>
+        </g>
+      </g>
+    
+      <g class="layer-dims">
+        
+        <line x1="679.4" y1="633" x2="689.4" y2="633" stroke="#1B4F72" stroke-width="0.85" />
+        <line x1="679.4" y1="876" x2="689.4" y2="876" stroke="#1B4F72" stroke-width="0.85" />
+      
+        <line x1="684.4" y1="633" x2="684.4" y2="876" stroke="#1B4F72" stroke-width="1" />
+        <line x1="680.2" y1="637.2" x2="688.6" y2="628.8" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="680.2" y1="880.2" x2="688.6" y2="871.8" stroke="#1B4F72" stroke-width="1.4" />
+        <g transform="translate(684.4, 754.5) rotate(-90)">
+          <rect x="-63.59" y="-7.56" width="127.18" height="14.49" rx="2.5" fill="#FCFBF7" />
+          <text x="0" y="3.57" text-anchor="middle" fill="#1B4F72" font-size="10.5" font-weight="600" class="cad-mono">15'-0&quot; LIVING ROOM</text>
+        </g>
+      </g>
+    
+      <g class="layer-dims">
+        
+        <line x1="679.4" y1="876" x2="689.4" y2="876" stroke="#1B4F72" stroke-width="0.85" />
+        <line x1="679.4" y1="973.2" x2="689.4" y2="973.2" stroke="#1B4F72" stroke-width="0.85" />
+      
+        <line x1="684.4" y1="876" x2="684.4" y2="973.2" stroke="#1B4F72" stroke-width="1" />
+        <line x1="680.2" y1="880.2" x2="688.6" y2="871.8" stroke="#1B4F72" stroke-width="1.4" />
+        <line x1="680.2" y1="977.4" x2="688.6" y2="969" stroke="#1B4F72" stroke-width="1.4" />
+        <g transform="translate(684.4, 924.6) rotate(-90)">
+          <rect x="-40.8" y="-7.56" width="81.61" height="14.49" rx="2.5" fill="#FCFBF7" />
+          <text x="0" y="3.57" text-anchor="middle" fill="#1B4F72" font-size="10.5" font-weight="600" class="cad-mono">6'-0&quot; PORCH</text>
+        </g>
+      </g>
+    </g>
+      
+      <g transform="translate(835, 86)">
+        <!-- Architectural Design Highlights Box -->
+        <rect x="0" y="0" width="545" height="360" rx="6" fill="#FFFFFF" stroke="#18222D" stroke-width="1.3" />
+        <rect x="0" y="0" width="545" height="32" rx="6" fill="#F4F1E8" stroke="#18222D" stroke-width="1" />
+        <text x="16" y="21" fill="#16202A" font-size="12" font-weight="800" letter-spacing="0.5">GROUND FLOOR ARCHITECTURAL HIGHLIGHTS (+2'-6" FFL)</text>
+
+        <g transform="translate(18, 54)" fill="#16202A" font-size="10.4">
+          <text x="0" y="0" font-weight="800" fill="#C6583A">1. PHOTO-ACCURATE FRONT FACADE ENTRY &amp; CARPORT:</text>
+          <text x="12" y="17" fill="#364554">• Left Bay: 11'-0" × 16'-6" covered SUV carport at +0'-6" framed by</text>
+          <text x="20" y="32" fill="#364554">warm teak posts on 14" concrete pedestals, plus dry rainy-day side door D2.</text>
+          <text x="12" y="50" fill="#364554">• Center Spine: Monumental 2'-0" × 2'-6" exposed red-brick feature pier (Grid B5).</text>
+          <text x="12" y="68" fill="#364554">• Right Bay: 5 architectural concrete risers (+2'-6") flanked by the brick</text>
+          <text x="20" y="83" fill="#364554">frangipani tree planter leading to 5'-0" × 8'-0" double teak entry door D1.</text>
+
+          <text x="0" y="112" font-weight="800" fill="#C6583A">2. 27'-0" GREAT ROOM (LIVING + DINING ALONG NORTH GARDEN):</text>
+          <text x="12" y="129" fill="#364554">• Uninterrupted 27'-0" × 11'-0" open-plan Living &amp; Dining zone illuminated</text>
+          <text x="20" y="144" fill="#364554">by oversized North casement windows (cool daylight, zero afternoon glare).</text>
+
+          <text x="0" y="173" font-weight="800" fill="#C6583A">3. GROUND-FLOOR ELDERLY / GUEST SUITE &amp; WET SPINE:</text>
+          <text x="12" y="190" fill="#364554">• Quiet rear-right Bedroom 1 (11'-6" × 13'-0") sits steps from Common Bath 1</text>
+          <text x="20" y="205" fill="#364554">without any stairs—ideal for parents, guests, or home office.</text>
+          <text x="12" y="223" fill="#364554">• Spacious 10'-6" × 13'-0" L-Kitchen opens both to Dining and directly out</text>
+          <text x="20" y="238" fill="#364554">via rear door D3 to the 12'-0" backyard laundry &amp; wet-kitchen patio.</text>
+
+          <text x="0" y="268" font-weight="700" fill="#1B4F72" class="cad-mono">OVERHEAD CEILING: EXPOSED SALVAGED TEAK TWIN GIRDERS &amp; 2"×5" JOISTS</text>
+          <text x="0" y="286" font-weight="700" fill="#1B4F72" class="cad-mono">14× 8"×8" TEAK COLUMNS + 9" BRICK GF WALLS ON PB1 PLINTH BEAMS</text>
+        </g>
+
+        <!-- Door & Window Schedule on Canvas -->
+        <g transform="translate(0, 385)">
+          <rect x="0" y="0" width="545" height="310" rx="6" fill="#FFFFFF" stroke="#18222D" stroke-width="1.3" />
+          <rect x="0" y="0" width="545" height="30" rx="6" fill="#F4F1E8" stroke="#18222D" stroke-width="1" />
+          <text x="16" y="20" fill="#16202A" font-size="11.5" font-weight="800" letter-spacing="0.5">DOOR &amp; WINDOW SCHEDULE (GROUND &amp; UPPER FLOORS)</text>
+
+          <g transform="translate(14, 46)" font-size="9.6" fill="#16202A">
+            <text x="0" y="0" font-weight="800" fill="#C6583A">TAG</text>
+            <text x="48" y="0" font-weight="800" fill="#C6583A">SIZE (W × H)</text>
+            <text x="155" y="0" font-weight="800" fill="#C6583A">SILL / HEAD</text>
+            <text x="255" y="0" font-weight="800" fill="#C6583A">SPECIFICATION</text>
+            <line x1="0" y1="7" x2="516" y2="7" stroke="#9AA5B1" stroke-width="0.9" />
+
+            
+                <text x="0" y="24" font-weight="800" class="cad-mono">D1</text>
+                <text x="48" y="24" class="cad-mono" fill="#364554">5'-0&quot; × 8'-0&quot;</text>
+                <text x="155" y="24" class="cad-mono" fill="#364554">+0'-0&quot; / +8'-0&quot;</text>
+                <text x="255" y="24" fill="#364554">Double Solid Teak Main Entry Door, Matte Black Hardware</text>
+                <line x1="0" y1="31" x2="516" y2="31" stroke="#9AA5B1" stroke-width="0.45" stroke-opacity="0.6" />
+              
+                <text x="0" y="50" font-weight="800" class="cad-mono">D2</text>
+                <text x="48" y="50" class="cad-mono" fill="#364554">3'-0&quot; × 7'-0&quot;</text>
+                <text x="155" y="50" class="cad-mono" fill="#364554">+0'-0&quot; / +7'-0&quot;</text>
+                <text x="255" y="50" fill="#364554">Single Solid Timber Frame &amp; Teak Flush Bedroom/Side Door</text>
+                <line x1="0" y1="57" x2="516" y2="57" stroke="#9AA5B1" stroke-width="0.45" stroke-opacity="0.6" />
+              
+                <text x="0" y="76" font-weight="800" class="cad-mono">D3</text>
+                <text x="48" y="76" class="cad-mono" fill="#364554">3'-0&quot; × 7'-0&quot;</text>
+                <text x="155" y="76" class="cad-mono" fill="#364554">+0'-0&quot; / +7'-0&quot;</text>
+                <text x="255" y="76" fill="#364554">Weatherproof Hardwood + Frosted Glass Kitchen Rear Door</text>
+                <line x1="0" y1="83" x2="516" y2="83" stroke="#9AA5B1" stroke-width="0.45" stroke-opacity="0.6" />
+              
+                <text x="0" y="102" font-weight="800" class="cad-mono">D4</text>
+                <text x="48" y="102" class="cad-mono" fill="#364554">2'-8&quot; × 7'-0&quot;</text>
+                <text x="155" y="102" class="cad-mono" fill="#364554">+0'-0&quot; / +7'-0&quot;</text>
+                <text x="255" y="102" fill="#364554">Moisture-Resistant Teak Veneer Bathroom Door w/ Louver</text>
+                <line x1="0" y1="109" x2="516" y2="109" stroke="#9AA5B1" stroke-width="0.45" stroke-opacity="0.6" />
+              
+                <text x="0" y="128" font-weight="800" class="cad-mono">SD1</text>
+                <text x="48" y="128" class="cad-mono" fill="#364554">6'-0&quot; × 8'-0&quot;</text>
+                <text x="155" y="128" class="cad-mono" fill="#364554">+0'-0&quot; / +8'-0&quot;</text>
+                <text x="255" y="128" fill="#364554">Black Aluminum Double Glass Balcony Door (Upper Floor)</text>
+                <line x1="0" y1="135" x2="516" y2="135" stroke="#9AA5B1" stroke-width="0.45" stroke-opacity="0.6" />
+              
+                <text x="0" y="154" font-weight="800" class="cad-mono">W1</text>
+                <text x="48" y="154" class="cad-mono" fill="#364554">5'-0&quot; × 4'-6&quot;</text>
+                <text x="155" y="154" class="cad-mono" fill="#364554">+2'-6&quot; / +7'-0&quot;</text>
+                <text x="255" y="154" fill="#364554">Black Powder-Coated Casement Window, Clear Low-E Glass</text>
+                <line x1="0" y1="161" x2="516" y2="161" stroke="#9AA5B1" stroke-width="0.45" stroke-opacity="0.6" />
+              
+                <text x="0" y="180" font-weight="800" class="cad-mono">W2</text>
+                <text x="48" y="180" class="cad-mono" fill="#364554">4'-0&quot; × 3'-6&quot;</text>
+                <text x="155" y="180" class="cad-mono" fill="#364554">+3'-6&quot; / +7'-0&quot;</text>
+                <text x="255" y="180" fill="#364554">2-Panel Sliding / Casement Kitchen &amp; Rear Garden Window</text>
+                <line x1="0" y1="187" x2="516" y2="187" stroke="#9AA5B1" stroke-width="0.45" stroke-opacity="0.6" />
+              
+                <text x="0" y="206" font-weight="800" class="cad-mono">W3</text>
+                <text x="48" y="206" class="cad-mono" fill="#364554">3'-6&quot; × 4'-6&quot;</text>
+                <text x="155" y="206" class="cad-mono" fill="#364554">+2'-6&quot; / +7'-0&quot;</text>
+                <text x="255" y="206" fill="#364554">Stairwell Daylight Casement Window w/ Safety Mullion</text>
+                <line x1="0" y1="213" x2="516" y2="213" stroke="#9AA5B1" stroke-width="0.45" stroke-opacity="0.6" />
+              
+                <text x="0" y="232" font-weight="800" class="cad-mono">W4</text>
+                <text x="48" y="232" class="cad-mono" fill="#364554">2'-6&quot; × 2'-0&quot;</text>
+                <text x="155" y="232" class="cad-mono" fill="#364554">+5'-0&quot; / +7'-0&quot;</text>
+                <text x="255" y="232" fill="#364554">High Frosted Louver Exhaust Window (All 3 Bathrooms)</text>
+                <line x1="0" y1="239" x2="516" y2="239" stroke="#9AA5B1" stroke-width="0.45" stroke-opacity="0.6" />
+              
+          </g>
+        </g>
+
+        <!-- Compass Rose & Scale Bar Footer Box -->
+        <g transform="translate(0, 718)">
+          <rect x="0" y="0" width="545" height="175" rx="6" fill="#FFFFFF" stroke="#18222D" stroke-width="1.2" />
+          
+      <g transform="translate(105, 88)">
+        <circle cx="0" cy="0" r="44" fill="#FFFFFF" stroke="#18222D" stroke-width="1.3" />
+        <circle cx="0" cy="0" r="40" fill="none" stroke="#9AA5B1" stroke-width="0.7" stroke-dasharray="2 2" />
+        <!-- Crosshairs -->
+        <line x1="-39" y1="0" x2="39" y2="0" stroke="#64748B" stroke-width="0.8" />
+        <line x1="0" y1="-39" x2="0" y2="39" stroke="#64748B" stroke-width="0.8" />
+        <!-- North Pointer (Right = +X = True North!) -->
+        <polygon points="41,0 0,-6.5 4,0" fill="#C6583A" stroke="#18222D" stroke-width="0.7" />
+        <polygon points="41,0 0,6.5 4,0" fill="#16202A" stroke="#18222D" stroke-width="0.7" />
+        <!-- Labels -->
+        <text x="55" y="4" text-anchor="middle" fill="#C6583A" font-size="12" font-weight="800">N</text>
+        <text x="-54" y="4" text-anchor="middle" fill="#364554" font-size="10" font-weight="700">S</text>
+        <text x="0" y="-51" text-anchor="middle" fill="#364554" font-size="10" font-weight="700">W (REAR)</text>
+        <text x="0" y="58" text-anchor="middle" fill="#16202A" font-size="10" font-weight="700">E (FRONT ROAD)</text>
+      </g>
+    
+          <g transform="translate(230, 52)">
+            <text x="0" y="0" fill="#16202A" font-size="11" font-weight="800">FLOOR ELEVATION BENCHMARKS:</text>
+            <text x="0" y="20" fill="#364554" font-size="10" class="cad-mono">• Road / Site Datum:   EL ±0'-0"</text>
+            <text x="0" y="37" fill="#364554" font-size="10" class="cad-mono">• Carport Paver Slab:  EL +0'-6"</text>
+            <text x="0" y="54" fill="#C6583A" font-size="10" font-weight="700" class="cad-mono">• Ground Floor FFL:    EL +2'-6" (5 Steps)</text>
+            <g transform="translate(0, 80)">
+              
+      <g>
+        <text x="0" y="-5" fill="#64748B" font-size="9" font-weight="700" letter-spacing="0.6">GRAPHIC SCALE (FEET)</text>
+        <rect x="0" y="0" width="60.75" height="6" fill="#16202A" stroke="#16202A" stroke-width="0.9" /><text x="0" y="17" text-anchor="middle" fill="#364554" font-size="9.5" class="cad-mono">0'</text><rect x="60.75" y="0" width="60.75" height="6" fill="#FFFFFF" stroke="#16202A" stroke-width="0.9" /><text x="60.75" y="17" text-anchor="middle" fill="#364554" font-size="9.5" class="cad-mono">5'</text><rect x="121.5" y="0" width="60.75" height="6" fill="#16202A" stroke="#16202A" stroke-width="0.9" /><text x="121.5" y="17" text-anchor="middle" fill="#364554" font-size="9.5" class="cad-mono">10'</text><text x="182.25" y="17" text-anchor="middle" fill="#364554" font-size="9.5" class="cad-mono">15'</text>
+      </g>
+    
+            </g>
+          </g>
+        </g>
+      </g>
+    
+    
+        </g>
+
+        <!-- Right Architectural Title Block & Schedules Column -->
+        <g id="title-block">
+          <line x1="1420" y1="27" x2="1420" y2="1213" stroke="#18222D" stroke-width="1.8" />
+          <rect x="1421" y="28" width="352" height="1184" fill="#F4F1E8" />
+
+          <!-- Custom Sheet Schedules / Notes Region (Top of Right Column) -->
+          <g transform="translate(1434, 42)">
+            
+      
+      <g transform="translate(0, 0)">
+        <rect x="0" y="0" width="326" height="22" rx="2" fill="#16202A" />
+        <text x="9" y="15" fill="#FCFBF7" font-size="10" font-weight="800" letter-spacing="0.7">GROUND FLOOR ROOM &amp; AREA SCHEDULE</text>
+        <rect x="0" y="22" width="326" height="19" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="0.7" />
+    <text x="8" y="35" fill="#64748B" font-size="8.8" font-weight="800">SPACE / ROOM</text><text x="128" y="35" fill="#64748B" font-size="8.8" font-weight="800">CLEAR / GRID</text><text x="236" y="35" fill="#64748B" font-size="8.8" font-weight="800">AREA</text><rect x="0" y="41" width="326" height="21" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="55.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Living Room</text><text x="128" y="55.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">11'-0&quot; × 15'-0&quot;</text><text x="236" y="55.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">165.0 sq ft</text><rect x="0" y="62" width="326" height="21" fill="#F4F1E8" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="76.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Dining Hall</text><text x="128" y="76.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">11'-0&quot; × 12'-0&quot;</text><text x="236" y="76.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">132.0 sq ft</text><rect x="0" y="83" width="326" height="21" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="97.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Kitchen</text><text x="128" y="97.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">10'-6&quot; × 13'-0&quot;</text><text x="236" y="97.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">136.5 sq ft</text><rect x="0" y="104" width="326" height="21" fill="#F4F1E8" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="118.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Bedroom 1 (GF)</text><text x="128" y="118.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">11'-6&quot; × 13'-0&quot;</text><text x="236" y="118.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">149.5 sq ft</text><rect x="0" y="125" width="326" height="21" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="139.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Common Bath 1</text><text x="128" y="139.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">7'-6&quot; × 5'-3&quot;</text><text x="236" y="139.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">39.4 sq ft</text><rect x="0" y="146" width="326" height="21" fill="#F4F1E8" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="160.28" fill="#16202A" font-size="9.2" font-weight="700" class="">N-S Stair &amp; 3'-6&quot; Hall</text><text x="128" y="160.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">7'-6&quot;×11'-3&quot; + Hall</text><text x="236" y="160.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">147.6 sq ft</text><rect x="0" y="167" width="326" height="21" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="181.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Enclosed GF Total</text><text x="128" y="181.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">Conditioned</text><text x="236" y="181.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">770.0 sq ft</text><rect x="0" y="188" width="326" height="21" fill="#F4F1E8" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="202.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Covered Carport</text><text x="128" y="202.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">11'-0&quot; × 16'-6&quot;</text><text x="236" y="202.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">181.5 sq ft</text><rect x="0" y="209" width="326" height="21" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="223.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Entry Porch + Pier</text><text x="128" y="223.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">11'-0&quot; × 5'-6&quot;</text><text x="236" y="223.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">60.5 sq ft</text><rect x="0" y="230" width="326" height="21" fill="#F4F1E8" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="244.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Total GF Footprint</text><text x="128" y="244.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">46'-0&quot; × 22'-0&quot;</text><text x="236" y="244.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">1,012.0 sq ft</text></g>
+
+      
+      <g transform="translate(0, 270)">
+        <rect x="0" y="0" width="326" height="22" rx="2" fill="#16202A" />
+        <text x="9" y="15" fill="#FCFBF7" font-size="10" font-weight="800" letter-spacing="0.7">STAIRCASE &amp; HALLWAY SPECIFICATION</text>
+        <rect x="0" y="22" width="326" height="19" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="0.7" />
+    <text x="8" y="35" fill="#64748B" font-size="8.8" font-weight="800">PARAMETER</text><text x="118" y="35" fill="#64748B" font-size="8.8" font-weight="800">VALUE</text><text x="228" y="35" fill="#64748B" font-size="8.8" font-weight="800">CODE CHECK</text><rect x="0" y="41" width="326" height="21" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="55.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Floor-to-Floor</text><text x="118" y="55.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">11'-0&quot; (132&quot;)</text><text x="228" y="55.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">+2'-6&quot; to +13'-6&quot;</text><rect x="0" y="62" width="326" height="21" fill="#F4F1E8" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="76.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Total Risers</text><text x="118" y="76.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">18 Risers (N-S)</text><text x="228" y="76.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">7 + 4 Turn + 7</text><rect x="0" y="83" width="326" height="21" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="97.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Riser Height</text><text x="118" y="97.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">7.33 inches</text><text x="228" y="97.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">&lt; 7.75&quot; Max (OK)</text><rect x="0" y="104" width="326" height="21" fill="#F4F1E8" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="118.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Tread Depth</text><text x="118" y="118.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">10.00 inches</text><text x="228" y="118.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">≥ 10.0&quot; Min (OK)</text><rect x="0" y="125" width="326" height="21" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="139.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Central Hallway</text><text x="118" y="139.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">3'-6&quot; Flat Clear</text><text x="228" y="139.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">Unobstructed!</text><rect x="0" y="146" width="326" height="21" fill="#F4F1E8" stroke="#9AA5B1" stroke-width="0.55" /><text x="8" y="160.28" fill="#16202A" font-size="9.2" font-weight="700" class="">Stair Material</text><text x="118" y="160.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">Salvaged 8&quot;×8&quot; Teak</text><text x="228" y="160.28" fill="#364554" font-size="9.2" font-weight="500" class="cad-mono">TP-16/17 + TP-19</text></g>
+
+      <g transform="translate(0, 456)">
+        <rect x="0" y="0" width="326" height="158" rx="4" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="0.9" />
+        <text x="12" y="21" fill="#C6583A" font-size="10.2" font-weight="800">MATERIAL FINISHES (GROUND FLOOR):</text>
+        <text x="12" y="40" fill="#364554" font-size="9.3">• Exterior Walls: Smooth warm off-white lime/cement</text>
+        <text x="20" y="54" fill="#364554" font-size="9.3">stucco (#EAE5DC) matching reference facade.</text>
+        <text x="12" y="72" fill="#364554" font-size="9.3">• Central Spine: Hand-laid terracotta clay brick</text>
+        <text x="20" y="86" fill="#364554" font-size="9.3">with recessed raked mortar joints.</text>
+        <text x="12" y="104" fill="#364554" font-size="9.3">• Living/Dining: 24"×24" matte warm stone porcelain.</text>
+        <text x="12" y="122" fill="#364554" font-size="9.3">• Bedroom 1: Salvaged wide antique teak floorboards.</text>
+        <text x="12" y="140" fill="#364554" font-size="9.3">• Stair &amp; D1 Door: Resawn from salvaged 8"×8" teak (T-01).</text>
+      </g>
+    
+          </g>
+
+          <!-- Standard Project Stamp Box (Bottom of Right Column) -->
+          <g transform="translate(1420, 982)">
+            <line x1="0" y1="0" x2="353" y2="0" stroke="#18222D" stroke-width="1.8" />
+            <rect x="1" y="1" width="351" height="44" fill="#C6583A" fill-opacity="0.14" />
+            <text x="14" y="18" fill="#C6583A" font-size="9.5" font-weight="800" letter-spacing="1">TROPICAL TIMBER &amp; BRICK RESIDENCE</text>
+            <text x="14" y="36" fill="#16202A" font-size="14" font-weight="800">46'-0" × 22'-0" TWO-STORY HOUSE</text>
+
+            <line x1="0" y1="45" x2="353" y2="45" stroke="#18222D" stroke-width="1" />
+            <text x="14" y="62" fill="#64748B" font-size="8.8" font-weight="700" letter-spacing="0.7">SITE &amp; SETBACKS</text>
+            <text x="14" y="77" fill="#16202A" font-size="11" font-weight="600" class="cad-mono">PLOT: 86'-0" × 28'-0" (2,408 SQ FT) • EAST ROAD</text>
+            <text x="14" y="92" fill="#364554" font-size="10.2" font-weight="600" class="cad-mono">FRONT: 28'-0" | BACK: 12'-0" | SIDES: 3'-0" EA</text>
+
+            <line x1="0" y1="102" x2="353" y2="102" stroke="#18222D" stroke-width="1" />
+            <text x="14" y="118" fill="#64748B" font-size="8.8" font-weight="700" letter-spacing="0.7">SHEET TITLE</text>
+            <text x="14" y="138" fill="#16202A" font-size="14" font-weight="800">GROUND FLOOR PLAN (EL +2'-6&quot;)</text>
+            <text x="14" y="154" fill="#364554" font-size="9.1" font-weight="600">Carport (+0'-6&quot;), Porch, Living, Dining, Kitchen, Bath 1 &amp; Guest Bedroom</text>
+
+            <line x1="0" y1="166" x2="353" y2="166" stroke="#18222D" stroke-width="1.2" />
+            <line x1="125" y1="166" x2="125" y2="231" stroke="#18222D" stroke-width="1" />
+            <line x1="242" y1="166" x2="242" y2="231" stroke="#18222D" stroke-width="1" />
+
+            <text x="14" y="182" fill="#64748B" font-size="8.5" font-weight="700">SCALE</text>
+            <text x="14" y="202" fill="#16202A" font-size="12" font-weight="700" class="cad-mono">3/16&quot; = 1'-0&quot;</text>
+            <text x="14" y="218" fill="#64748B" font-size="8.8" class="cad-mono">UNITS: FT-IN</text>
+
+            <text x="137" y="182" fill="#64748B" font-size="8.5" font-weight="700">TOTAL HEIGHT</text>
+            <text x="137" y="202" fill="#16202A" font-size="12" font-weight="700" class="cad-mono">+28'-6" RIDGE</text>
+            <text x="137" y="218" fill="#64748B" font-size="8.8" class="cad-mono">22° HIP ROOF</text>
+
+            <rect x="243" y="167" width="109" height="63" fill="#C6583A" fill-opacity="0.16" />
+            <text x="297.5" y="183" text-anchor="middle" fill="#64748B" font-size="8.5" font-weight="700">SHEET NO.</text>
+            <text x="297.5" y="214" text-anchor="middle" fill="#C6583A" font-size="25" font-weight="900" class="cad-mono">A-02</text>
+          </g>
+        </g>
+      </svg>
